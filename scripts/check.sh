@@ -15,6 +15,9 @@ cd "$ROOT" || exit 2
 # P1C is a separate required gate for P1 synthetic contract fixtures only
 # (standalone command python3 tests/test_p1_contracts.py); it does not renumber
 # any G-gate and does not claim any real P1 content ships.
+# P31 is a separate required gate for the P3.1 adapter contract fixtures only
+# (standalone net8.0 console tests in tests/P31.Tests); it does not renumber
+# any G-gate and does not claim any live gameplay evidence.
 G1_VERDICT="NOT_RUN"; G1_DETAIL="manifest/schema gate not executed"
 G2_VERDICT="NOT_RUN"; G2_DETAIL="license gate not executed"
 G3_VERDICT="NOT_RUN"; G3_DETAIL="core build not executed"
@@ -30,9 +33,10 @@ G11_VERDICT="NOT_RUN"; G11_DETAIL="scaffold only, inactive"
 G12_VERDICT="NOT_RUN"; G12_DETAIL="P4 gate reserved; not in this phase"
 DI_VERDICT="NOT_RUN"; DI_DETAIL="defect-injection scaffold not executed"
 P1C_VERDICT="NOT_RUN"; P1C_DETAIL="P1 contract gate not executed"
+P31_VERDICT="NOT_RUN"; P31_DETAIL="P3.1 adapter contract gate not executed"
 
 # Required gates must be PASS. Deferred gates must stay NOT_RUN (never PASS).
-REQUIRED_GATES="G1 G2 G3 G4 G5 G6 G7 G9 DI P1C"
+REQUIRED_GATES="G1 G2 G3 G4 G5 G6 G7 G9 DI P1C P31"
 DEFERRED_GATES="G7SPACE G8 G10 G11 G12"
 GATES="$REQUIRED_GATES $DEFERRED_GATES"
 
@@ -63,6 +67,19 @@ run_p1_contract_gate() {
     P1C_VERDICT="PASS"; P1C_DETAIL="P1 synthetic contract fixtures green (see artifacts/check-p1c.log)"
   else
     P1C_VERDICT="FAIL"; P1C_DETAIL="P1 synthetic contract fixtures failed or missing (see artifacts/check-p1c.log)"
+  fi
+}
+
+run_p31_contract_gate() {
+  local log="$ROOT/artifacts/check-p31.log"
+  mkdir -p "$ROOT/artifacts" || exit 2
+  # Standalone P3.1 adapter contract fixtures only; no live evidence is claimed.
+  # Missing test project, build failure, or any nonzero exit fails closed (P31=FAIL).
+  if dotnet build tests/P31.Tests/P31.Tests.csproj -c Release -f net8.0 >"$log" 2>&1 \
+     && dotnet test tests/P31.Tests/P31.Tests.csproj -c Release -f net8.0 --no-build >>"$log" 2>&1; then
+    P31_VERDICT="PASS"; P31_DETAIL="P3.1 adapter contract fixtures green (see artifacts/check-p31.log)"
+  else
+    P31_VERDICT="FAIL"; P31_DETAIL="P3.1 adapter contract fixtures failed or missing (see artifacts/check-p31.log)"
   fi
 }
 
@@ -222,6 +239,7 @@ run_defect_injection_scaffold() {
 
 run_g1_manifest_gate
 run_p1_contract_gate
+run_p31_contract_gate
 run_g2_license_gate
 run_g3_core_tests
 run_g4_g5_from_test_log
