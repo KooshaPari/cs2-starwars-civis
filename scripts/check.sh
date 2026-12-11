@@ -12,6 +12,9 @@ cd "$ROOT" || exit 2
 # G4 core tests, G5 save/load, G6 launch safety, G7 no-space land,
 # G7SPACE reserved (NOT_RUN), G9 seams, DI defect injection, G8 live (NOT_RUN),
 # G10/G11 scaffolds only (inactive, NOT_RUN), G12 P4 (NOT_RUN).
+# P1C is a separate required gate for P1 synthetic contract fixtures only
+# (standalone command python3 tests/test_p1_contracts.py); it does not renumber
+# any G-gate and does not claim any real P1 content ships.
 G1_VERDICT="NOT_RUN"; G1_DETAIL="manifest/schema gate not executed"
 G2_VERDICT="NOT_RUN"; G2_DETAIL="license gate not executed"
 G3_VERDICT="NOT_RUN"; G3_DETAIL="core build not executed"
@@ -26,9 +29,10 @@ G10_VERDICT="NOT_RUN"; G10_DETAIL="scaffold only, inactive"
 G11_VERDICT="NOT_RUN"; G11_DETAIL="scaffold only, inactive"
 G12_VERDICT="NOT_RUN"; G12_DETAIL="P4 gate reserved; not in this phase"
 DI_VERDICT="NOT_RUN"; DI_DETAIL="defect-injection scaffold not executed"
+P1C_VERDICT="NOT_RUN"; P1C_DETAIL="P1 contract gate not executed"
 
 # Required gates must be PASS. Deferred gates must stay NOT_RUN (never PASS).
-REQUIRED_GATES="G1 G2 G3 G4 G5 G6 G7 G9 DI"
+REQUIRED_GATES="G1 G2 G3 G4 G5 G6 G7 G9 DI P1C"
 DEFERRED_GATES="G7SPACE G8 G10 G11 G12"
 GATES="$REQUIRED_GATES $DEFERRED_GATES"
 
@@ -47,6 +51,18 @@ run_g1_manifest_gate() {
     G1_VERDICT="PASS"; G1_DETAIL="stdlib manifest/schema tests green (see artifacts/check-g1.log)"
   else
     G1_VERDICT="FAIL"; G1_DETAIL="manifest/schema tests failed (see artifacts/check-g1.log)"
+  fi
+}
+
+run_p1_contract_gate() {
+  local log="$ROOT/artifacts/check-p1c.log"
+  mkdir -p "$ROOT/artifacts" || exit 2
+  # Standalone synthetic-contract fixtures only; no real P1 content ships.
+  # A missing test file or any nonzero exit fails closed (P1C=FAIL).
+  if python3 tests/test_p1_contracts.py >"$log" 2>&1; then
+    P1C_VERDICT="PASS"; P1C_DETAIL="P1 synthetic contract fixtures green (see artifacts/check-p1c.log)"
+  else
+    P1C_VERDICT="FAIL"; P1C_DETAIL="P1 synthetic contract fixtures failed or missing (see artifacts/check-p1c.log)"
   fi
 }
 
@@ -205,6 +221,7 @@ run_defect_injection_scaffold() {
 }
 
 run_g1_manifest_gate
+run_p1_contract_gate
 run_g2_license_gate
 run_g3_core_tests
 run_g4_g5_from_test_log
