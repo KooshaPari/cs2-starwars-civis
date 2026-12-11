@@ -8,16 +8,29 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 2
 
 # Gate verdicts: PASS | FAIL | NOT_RUN | NOT_APPLICABLE
-G1_VERDICT="NOT_RUN"; G1_DETAIL="manifest gate not executed"
+# PLAN-v2 6.3 canonical labels: G1 manifest/schema, G2 license, G3 core build,
+# G4 core tests, G5 save/load, G6 launch safety, G7 no-space land,
+# G7SPACE reserved (NOT_RUN), G9 seams, DI defect injection, G8 live (NOT_RUN),
+# G10/G11 scaffolds only (inactive, NOT_RUN), G12 P4 (NOT_RUN).
+G1_VERDICT="NOT_RUN"; G1_DETAIL="manifest/schema gate not executed"
 G2_VERDICT="NOT_RUN"; G2_DETAIL="license gate not executed"
-G3_VERDICT="NOT_RUN"; G3_DETAIL="not executed"
-G4_VERDICT="NOT_RUN"; G4_DETAIL="not executed"
-G5_VERDICT="NOT_RUN"; G5_DETAIL="not executed"
-G6_VERDICT="NOT_RUN"; G6_DETAIL="requires P0.5 scan_for_direct_launch wiring"
-G7_VERDICT="NOT_RUN"; G7_DETAIL="requires P0.5 phase-scoped ban list"
-DI_VERDICT="NOT_RUN"; DI_DETAIL="requires defect-injection fixtures"
+G3_VERDICT="NOT_RUN"; G3_DETAIL="core build not executed"
+G4_VERDICT="NOT_RUN"; G4_DETAIL="core tests not executed"
+G5_VERDICT="NOT_RUN"; G5_DETAIL="save/load not executed"
+G6_VERDICT="NOT_RUN"; G6_DETAIL="launch safety not executed"
+G7_VERDICT="NOT_RUN"; G7_DETAIL="no-space land lint not executed"
+G7SPACE_VERDICT="NOT_RUN"; G7SPACE_DETAIL="reserved until P4 G12"
+G8_VERDICT="NOT_RUN"; G8_DETAIL="live gate reserved; not in this phase"
+G9_VERDICT="NOT_RUN"; G9_DETAIL="seams gate not executed"
+G10_VERDICT="NOT_RUN"; G10_DETAIL="scaffold only, inactive"
+G11_VERDICT="NOT_RUN"; G11_DETAIL="scaffold only, inactive"
+G12_VERDICT="NOT_RUN"; G12_DETAIL="P4 gate reserved; not in this phase"
+DI_VERDICT="NOT_RUN"; DI_DETAIL="defect-injection scaffold not executed"
 
-GATES="G1 G2 G3 G4 G5 G6 G7 DI"
+# Required gates must be PASS. Deferred gates must stay NOT_RUN (never PASS).
+REQUIRED_GATES="G1 G2 G3 G4 G5 G6 G7 G9 DI"
+DEFERRED_GATES="G7SPACE G8 G10 G11 G12"
+GATES="$REQUIRED_GATES $DEFERRED_GATES"
 
 verdict_of() {
   eval "printf '%s' \"\${${1}_VERDICT}\""
@@ -73,6 +86,110 @@ run_g4_g5_from_test_log() {
   fi
 }
 
+run_g6_launch_safety() {
+  local log="$ROOT/artifacts/check-g6-launch.log"
+  mkdir -p "$ROOT/artifacts" || exit 2
+  if python3 tools/scan_for_direct_launch.py >"$log" 2>&1; then
+    G6_VERDICT="PASS"; G6_DETAIL="no direct launch pairs in .ps1/.py/.cmd/.bat/.sh (see artifacts/check-g6-launch.log)"
+  else
+    G6_VERDICT="FAIL"; G6_DETAIL="direct-launch scanner failed (see artifacts/check-g6-launch.log)"
+  fi
+}
+
+run_g7_no_space() {
+  local log="$ROOT/artifacts/check-g7-land.log"
+  local space_log="$ROOT/artifacts/check-g7-space.log"
+  mkdir -p "$ROOT/artifacts" || exit 2
+  if python3 tools/no_space_lint.py --mode land >"$log" 2>&1; then
+    G7_VERDICT="PASS"; G7_DETAIL="land-mode forbidden tokens zero (see artifacts/check-g7-land.log)"
+  else
+    G7_VERDICT="FAIL"; G7_DETAIL="land-mode token lint failed (see artifacts/check-g7-land.log)"
+  fi
+  # G7(mode=space) is reserved and UNDEFINED until P4 G12: NOT_RUN, never PASS.
+  # Must contain NOT_RUN and must not report a PASS verdict on its own line.
+  if python3 tools/no_space_lint.py --mode space >"$space_log" 2>&1 \
+     && grep -q 'NOT_RUN' "$space_log" \
+     && ! grep -qE '^G7\(mode=space\) PASS' "$space_log"; then
+    G7SPACE_VERDICT="NOT_RUN"; G7SPACE_DETAIL="reserved until P4 G12 (see artifacts/check-g7-space.log)"
+  else
+    G7SPACE_VERDICT="FAIL"; G7SPACE_DETAIL="space-mode lint did not report NOT_RUN-only (see artifacts/check-g7-space.log)"
+  fi
+}
+
+run_g9_seams() {
+  local log="$ROOT/artifacts/check-g9-seams.log"
+  local di6="$ROOT/artifacts/check-g6-defect.log"
+  local di7="$ROOT/artifacts/check-g7-defect.log"
+  mkdir -p "$ROOT/artifacts" || exit 2
+  : >"$log"
+  local ok=1
+  # G9a: reserved ordinal doc present, no emitted token in land paths (G7 already ran).
+  if [ -f docs/reserved-domain-ordinal.md ] \
+     && grep -qi 'reserved' docs/reserved-domain-ordinal.md; then
+    echo 'G9a PASS reserved-domain-ordinal.md present' >>"$log"
+  else
+    echo 'G9a FAIL reserved ordinal seam missing' >>"$log"; ok=0
+  fi
+  # G9b: explicit phase-scoped lint config + defect injections for both lints.
+  if [ -f tools/no_space_lint.config.json ] \
+     && grep -q '"land_ban_paths"' tools/no_space_lint.config.json \
+     && grep -q '"space_mode"' tools/no_space_lint.config.json; then
+    echo 'G9b-config PASS explicit land_ban_paths + space_mode' >>"$log"
+  else
+    echo 'G9b-config FAIL lint config not explicit' >>"$log"; ok=0
+  fi
+  if python3 tools/scan_for_direct_launch.py --self-test-defect >"$di6" 2>&1 \
+     && grep -q 'G6-DEFECT-INJECTION PASS' "$di6"; then
+    echo 'G9b-G6-DI PASS planted direct-launch pair caught and removed' >>"$log"
+  else
+    echo 'G9b-G6-DI FAIL defect injection failed' >>"$log"; ok=0
+  fi
+  if python3 tools/no_space_lint.py --self-test-defect >"$di7" 2>&1 \
+     && grep -q 'G7-DEFECT-INJECTION PASS' "$di7"; then
+    echo 'G9b-G7-DI PASS planted token caught and removed' >>"$log"
+  else
+    echo 'G9b-G7-DI FAIL defect injection failed' >>"$log"; ok=0
+  fi
+  # G9c: empty space.v1 namespace contract + unknown-key skip + no core diff.
+  if python3 tests/test_space_namespace.py >>"$log" 2>&1 \
+     && grep -q 'runtime core assertion NOT_RUN' "$log"; then
+    echo 'G9c PASS empty roundtrip + unknown-key skip + no core diff; runtime NOT_RUN' >>"$log"
+  else
+    echo 'G9c FAIL namespace test or runtime PASS claim' >>"$log"; ok=0
+  fi
+  # G9d/G9e/G9f: signed ADRs and gate ledger present.
+  if grep -qE '^Signature: .*jcode' docs/adr/0001-authority.md \
+     && grep -q 'EAW2' docs/adr/0001-authority.md \
+     && grep -qE '^Signature: .*jcode' docs/adr/0002-adapter-boundary.md \
+     && grep -qi 'on-map route aliases' docs/adr/0002-adapter-boundary.md; then
+    echo 'G9d/G9e PASS ADR 0001 + 0002 signed with required clauses' >>"$log"
+  else
+    echo 'G9d/G9e FAIL ADR missing or unsigned' >>"$log"; ok=0
+  fi
+  if [ -f docs/gate-ledger.md ] \
+     && grep -q 'per' docs/gate-ledger.md \
+     && grep -q 'claimed behaviour' docs/gate-ledger.md \
+     && grep -q 'deferred' docs/gate-ledger.md \
+     && grep -q 'G8' docs/gate-ledger.md; then
+    echo 'G9f PASS gate ledger: G8 per claimed behaviour, P4 row deferred' >>"$log"
+  else
+    echo 'G9f FAIL gate ledger clauses missing' >>"$log"; ok=0
+  fi
+  # G9 no-core-diff: repo owns no core source; seams add no save/emission code.
+  # Exclude this harness itself: its own assertion text must not self-trigger.
+  if [ ! -d src/core ] \
+     && ! grep --exclude='check.sh' -Rqs '__civis_save_format_version' src/ mod/ scripts/ 2>/dev/null; then
+    echo 'G9-core PASS no core save sentinel emitted by seam files' >>"$log"
+  else
+    echo 'G9-core FAIL seam emitted core sentinel or core source present' >>"$log"; ok=0
+  fi
+  if [ "$ok" -eq 1 ]; then
+    G9_VERDICT="PASS"; G9_DETAIL="G9a-f + G9-core green; runtime core assertion NOT_RUN (see artifacts/check-g9-seams.log)"
+  else
+    G9_VERDICT="FAIL"; G9_DETAIL="one or more seam assertions failed (see artifacts/check-g9-seams.log)"
+  fi
+}
+
 run_defect_injection_scaffold() {
   # P0.6 scaffold only: inject a sentinel into an isolated copy of the test source
   # and prove the scanner detects it. No repo source is mutated.
@@ -91,6 +208,9 @@ run_g1_manifest_gate
 run_g2_license_gate
 run_g3_core_tests
 run_g4_g5_from_test_log
+run_g6_launch_safety
+run_g7_no_space
+run_g9_seams
 run_defect_injection_scaffold
 
 echo 'HEADLESS GATE REPORT (fail-closed; NOT_RUN is not a pass)'
@@ -99,13 +219,30 @@ for gate in $GATES; do
   printf '%-3s %-14s %s\n' "$gate" "$(verdict_of "$gate")" "$(detail_of "$gate")"
 done
 
-# Exit non-zero unless every implemented gate passed. Missing gates stay NOT_RUN and are
-# reported as deferred to their owning P0 lanes, never silently treated as PASS.
-if [ "$G1_VERDICT" != "PASS" ] || [ "$G2_VERDICT" != "PASS" ] || [ "$G3_VERDICT" != "PASS" ] \
-   || [ "$G4_VERDICT" != "PASS" ] || [ "$G5_VERDICT" != "PASS" ] \
-   || [ "$DI_VERDICT" != "PASS" ]; then
-  echo 'RESULT: FAIL (implemented gates are not green)'
+# Fail-closed: every required gate must be PASS; every deferred gate must remain
+# NOT_RUN (never PASS). Any FAIL, unexpected verdict, or missing gate is fatal.
+failed=0
+for gate in $REQUIRED_GATES; do
+  if [ "$(verdict_of "$gate")" != "PASS" ]; then
+    echo "RESULT: FAIL required gate $gate is $(verdict_of "$gate") (expected PASS)"
+    failed=1
+  fi
+done
+for gate in $DEFERRED_GATES; do
+  if [ "$(verdict_of "$gate")" != "NOT_RUN" ]; then
+    echo "RESULT: FAIL deferred gate $gate is $(verdict_of "$gate") (expected NOT_RUN)"
+    failed=1
+  fi
+done
+for gate in $GATES; do
+  case "$(verdict_of "$gate")" in
+    PASS|FAIL|NOT_RUN|NOT_APPLICABLE) ;;
+    *) echo "RESULT: FAIL unexpected/missing verdict for gate $gate"; failed=1 ;;
+  esac
+done
+if [ "$failed" -ne 0 ]; then
+  echo 'RESULT: FAIL (gates not green)'
   exit 1
 fi
-echo 'RESULT: IMPLEMENTED_GATES_GREEN; G6/G7 DEFERRED (NOT_RUN)'
+echo 'RESULT: PASS (all in-phase gates green; deferred gates NOT_RUN)'
 exit 0
