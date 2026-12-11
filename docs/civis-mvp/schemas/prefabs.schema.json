@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/KooshaPari/cs2-starwars-civis/docs/civis-mvp/schemas/prefabs.schema.json",
+  "title": "CS2 Star Wars companion mod prefab manifest",
+  "description": "Declarative optional fan-content prefabs. Every entry must name a stable Prefab ID and a vanilla fallback so removing the fan pack does not break the mod.",
+  "type": "array",
+  "items": { "$ref": "#/definitions/prefab" },
+  "definitions": {
+    "stableId": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,3}$"
+    },
+    "prefab": {
+      "type": "object",
+      "required": ["id", "displayName", "category", "vanillaFallbackPrefabId"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "displayName": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": ["building", "service", "vehicle", "prop", "zone", "station", "unit", "site"]
+        },
+        "vanillaFallbackPrefabId": { "$ref": "#/definitions/stableId" },
+        "fanPack": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}

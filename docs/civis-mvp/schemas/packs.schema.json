@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/KooshaPari/cs2-starwars-civis/docs/civis-mvp/schemas/packs.schema.json",
+  "title": "CS2 Star Wars companion mod asset pack manifest",
+  "description": "References to optional third-party asset packs. Every referenced pack must carry license evidence and a vanilla fallback Prefab ID.",
+  "type": "array",
+  "items": { "$ref": "#/definitions/pack" },
+  "definitions": {
+    "stableId": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,3}$"
+    },
+    "pack": {
+      "type": "object",
+      "required": ["id", "displayName", "version", "licenseEvidenceRef", "vanillaFallbackPrefabId"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "displayName": { "type": "string", "minLength": 1 },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+        },
+        "licenseEvidenceRef": {
+          "type": "string",
+          "pattern": "^assets/LICENSE-EVIDENCE\\.md(#[A-Za-z0-9][A-Za-z0-9_.-]*)?$",
+          "description": "Path (optionally with heading anchor) of the evidence row in assets/LICENSE-EVIDENCE.md."
+        },
+        "vanillaFallbackPrefabId": { "$ref": "#/definitions/stableId" },
+        "contents": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/stableId" },
+          "uniqueItems": true
+        },
+        "fanPack": { "type": "boolean", "default": true }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/KooshaPari/cs2-starwars-civis/docs/civis-mvp/schemas/blueprints.schema.json",
+  "title": "CS2 Star Wars companion mod blueprint manifest",
+  "description": "Faction/unit/site blueprint templates keyed to Wsii.Civis.Core IDs. No new core state fields are introduced by this manifest.",
+  "type": "array",
+  "items": { "$ref": "#/definitions/blueprint" },
+  "definitions": {
+    "stableId": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,3}$"
+    },
+    "blueprint": {
+      "type": "object",
+      "required": ["id", "kind", "coreIdAnchor", "displayName", "vanillaFallbackPrefabId"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/stableId" },
+        "kind": { "type": "string", "enum": ["faction", "unit", "site"] },
+        "coreIdAnchor": {
+          "type": "string",
+          "enum": ["PolityId", "UnitId", "BaseSiteId"],
+          "description": "Existing Civis core integer ID this template is keyed to; no new core field."
+        },
+        "displayName": { "type": "string", "minLength": 1 },
+        "prefabId": {
+          "$ref": "#/definitions/stableId",
+          "description": "Optional stable Prefab ID from manifests/prefabs.json."
+        },
+        "vanillaFallbackPrefabId": { "$ref": "#/definitions/stableId" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}
