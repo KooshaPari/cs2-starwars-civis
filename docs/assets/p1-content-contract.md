@@ -116,10 +116,17 @@ and synthetic fixture `manifests/p1_assets.example.json` exercise all of these.
   fixture with fake IDs, a made-up sha256 and a `syntheticExample: true` marker.
   It is not ingested as shipping content by `scripts/check.sh`, is not
   referenced by any shipping manifest, and must never be given a real
-  LICENSE-EVIDENCE row. `check.sh` does run the standalone fixture validation
+  LICENSE-EVIDENCE row. `check.sh` runs the standalone fixture validation
   as required gate P1C (commit `e20d1be`); the gate validates the fixture only
-  and ships no P1 rows. Any attempt to
+  and ships no P1 rows. The separate P1M gate validates the shipping manifest
+  `manifests/p1_assets.json` with the same contract rules. Any attempt to
   treat it as a shipped asset fails the headless exclusion test and the evidence
   gate.
-- Real asset rows stay blocked until licensed source bytes and desk-win
-  `cs2ctl` evidence are captured by a separate, authorized lane.
+- Real asset rows stay blocked until desk-win `cs2ctl` evidence is captured
+  by a separate, authorized lane. The shipping manifest `manifests/p1_assets.json`
+  is validated by the committed P1M gate (`scripts/check.sh`, via
+  `python3 tests/test_p1_contracts.py --real`), which applies the §1-§6 rules to
+  real rows and fails closed on any defect. P1M validates manifest contract
+  shape and local consistency only: it does not ingest binary bytes, verify
+  hashes against on-disk files, or claim any live desk-win evidence. P1C remains
+  scoped to the synthetic fixture; G2 remains the license-ledger checker.
