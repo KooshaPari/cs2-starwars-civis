@@ -1,0 +1,14 @@
+{
+  "profile": "generic",
+  "ipRisk": "none",
+  "labels": {
+    "polity": "polity",
+    "site": "base",
+    "route": "supply route",
+    "convoy": "convoy"
+  },
+  "guardrails": [
+    "flip namingProfile in mod/mod.json to switch vocabulary without code changes",
+    "core IDs, command envelope and save format are profile-independent"
+  ]
+}

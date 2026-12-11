@@ -1,0 +1,15 @@
+{
+  "profile": "starwars",
+  "ipRisk": "accepted-by-operator (D3=B): themed names everywhere including clean-core aliases; no logos, insignia or ripped game assets",
+  "labels": {
+    "polity": "faction",
+    "site": "starport",
+    "route": "hyperspace lane (on-map alias)",
+    "convoy": "freight jump (custody-tracked, finite legs)"
+  },
+  "guardrails": [
+    "themed words are labels and world.Events strings only in P0-P3",
+    "no off-map coordinates, teleport, portal or new core save fields",
+    "vanilla prefab fallback for every themed reference"
+  ]
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Clean CS2 Modding Toolchain props. When CSII_TOOLPATH is set on the Windows host the
+  upstream Mod.props is imported; otherwise this file supplies safe headless defaults.
+  Unity ILPP (Incremental Post Processor) is explicitly enabled for the game bridge.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <CsiiToolPath>$(CSII_TOOLPATH)</CsiiToolPath>
+    <CsiiToolPath Condition="'$(CsiiToolPath)' == '' and '$(MOD_TOOLPATH)' != ''">$(MOD_TOOLPATH)</CsiiToolPath>
+    <CsiiToolChainAvailable Condition="'$(CsiiToolPath)' != '' and Exists('$(CsiiToolPath)/Mod.props')">true</CsiiToolChainAvailable>
+    <CsiiToolChainAvailable Condition="'$(CsiiToolChainAvailable)' == ''">false</CsiiToolChainAvailable>
+  </PropertyGroup>
+
+  <Import Project="$(CsiiToolPath)/Mod.props" Condition="'$(CsiiToolChainAvailable)' == 'true'" />
+
+  <PropertyGroup Condition="'$(CsiiToolChainAvailable)' != 'true'">
+    <LangVersion Condition="'$(LangVersion)' == ''">9.0</LangVersion>
+    <Nullable Condition="'$(Nullable)' == ''">disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <NuGetAudit>false</NuGetAudit>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- Unity ILPP: enabled for all game-facing projects. Headless core/tests opt out. -->
+  <PropertyGroup>
+    <EnableUnityILPP Condition="'$(EnableUnityILPP)' == ''">true</EnableUnityILPP>
+    <DefineConstants Condition="'$(EnableUnityILPP)' == 'true'">$(DefineConstants);ENABLE_UNITY_ILPP</DefineConstants>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,11 @@
+{
+  "id": "Cs2StarWarsCivis",
+  "author": "KooshaPari",
+  "version": "0.0.1-foundation",
+  "dependencies": [],
+  "namingProfile": "starwars",
+  "namingProfiles": {
+    "starwars": "docs/naming/starwars.profile.json",
+    "generic": "docs/naming/generic.profile.json"
+  }
+}

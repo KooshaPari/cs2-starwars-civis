@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Clean CS2 Modding Toolchain targets. Upstream Mod.targets is imported when available;
+  the headless fallback keeps ILPP opt-out honest and never references game assemblies.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(CsiiToolPath)/Mod.targets" Condition="'$(CsiiToolChainAvailable)' == 'true' and Exists('$(CsiiToolPath)/Mod.targets')" />
+
+  <Target Name="Cs2HeadlessIlppCheck" Condition="'$(CsiiToolChainAvailable)' != 'true' and '$(EnableUnityILPP)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <Warning Text="CS2 toolchain not present: Unity ILPP is configured but will run only on the Windows host." />
+  </Target>
+</Project>

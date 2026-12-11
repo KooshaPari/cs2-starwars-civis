@@ -1,0 +1,25 @@
+# Build outputs
+bin/
+obj/
+artifacts/
+*.user
+.vs/
+
+# Game binaries and decompiled sources (never commit)
+*.cok
+*.cid.bin
+*.dll
+*.pdb
+*.exe
+*.snk
+**/decompiled/
+**/decompile/
+**/IlSpy/
+# Local toolchain paths / machine state
+*.env
+.env.local
+CSII_TOOLPATH.local
+disable_patch.flag
+# Python
+__pycache__/
+*.pyc
