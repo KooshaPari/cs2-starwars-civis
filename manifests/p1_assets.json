@@ -1,0 +1,44 @@
+{
+  "_contract": "docs/assets/p1-content-contract.md",
+  "_evidence": "assets/LICENSE-EVIDENCE.md",
+  "_policy": "Real CC0 evidence rows; opaque IDs only. No binary bytes committed; all captured bytes remain in ~/CodeProjects/temp/swmod-p1/assets.",
+  "entries": [
+    {
+      "prefabId": "civis.p1.civic_office_a",
+      "sourceClass": "cc0",
+      "serviceTags": ["civic", "service"],
+      "vanillaFallbackPrefabId": "vanilla.prefab.civic_office_a",
+      "licenseEvidenceKey": "cc0-kenney-space-kit-sample",
+      "hash": "5a5286df1b4a7719bd184db5ad14f3be93c5f65da224671cde01a1f191f846b3",
+      "renderOnly": false,
+      "lodTier": "lod0",
+      "fidelityClass": "A",
+      "liveGateNote": "P1.1 deferred desk-win placement + service coverage via cs2ctl; headless does not claim live evidence."
+    },
+    {
+      "prefabId": "civis.p1.police_annex_a",
+      "sourceClass": "cc0",
+      "serviceTags": ["police", "service"],
+      "vanillaFallbackPrefabId": "vanilla.prefab.police_station_a",
+      "licenseEvidenceKey": "cc0-polyhaven-modular-fort-01",
+      "hash": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57",
+      "renderOnly": false,
+      "lodTier": "lod1",
+      "fidelityClass": "A+",
+      "wiringRef": "civis.p1.civic_office_a",
+      "liveGateNote": "P1.1 deferred desk-win placement + police service coverage via cs2ctl; no C# systems or sim endpoints."
+    },
+    {
+      "prefabId": "civis.p1.service_utility_a",
+      "sourceClass": "cc0",
+      "serviceTags": ["service"],
+      "vanillaFallbackPrefabId": "vanilla.prefab.fire_station_a",
+      "licenseEvidenceKey": "cc0-polyhaven-fire-hydrant",
+      "hash": "a3c7ed023bc4aff190902764326e7f83ae1a108f6bac2a1b637c38a8e03eb516",
+      "renderOnly": false,
+      "lodTier": "lod2",
+      "fidelityClass": "A",
+      "liveGateNote": "P1.1/P1.6 deferred desk-win service + zone-paint check via cs2ctl; restyle only, no new zone registration."
+    }
+  ]
+}
