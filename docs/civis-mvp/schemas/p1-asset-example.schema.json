@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/KooshaPari/cs2-starwars-civis/docs/civis-mvp/schemas/p1-asset-example.schema.json",
+  "title": "SYNTHETIC P1 asset example document (NOT shipped content)",
+  "description": "Schema for the synthetic headless fixture manifests/p1_assets.example.json. This document is a fixture exercising every required P1.1-P1.7 field with fake IDs and a fabricated hash. It is NEVER loaded by scripts/check.sh and MUST NOT be treated as shipped content or given a LICENSE-EVIDENCE.md row.",
+  "type": "object",
+  "required": ["_WARNING", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "_WARNING": { "type": "string", "minLength": 1 },
+    "_contract": { "type": "string", "minLength": 1 },
+    "_schema": { "type": "string", "minLength": 1 },
+    "entries": { "type": "array", "items": { "$ref": "#/definitions/entry" }, "minItems": 1 }
+  },
+  "definitions": {
+    "stableId": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+){1,3}$"
+    },
+    "serviceTag": {
+      "type": "string",
+      "enum": ["civic", "police", "service", "vehicle", "vessel", "skylane-prop", "airport", "district"]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "prefabId",
+        "sourceClass",
+        "licenseEvidenceKey",
+        "hash",
+        "renderOnly",
+        "lodTier",
+        "fidelityClass",
+        "liveGateNote",
+        "syntheticExample"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "prefabId": { "$ref": "#/definitions/stableId" },
+        "sourceClass": {
+          "type": "string",
+          "enum": ["vanilla", "cc0", "cc-by"],
+          "description": "Provenance class: vanilla reference or fan-content license class. Always synthetic in this example."
+        },
+        "serviceTags": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/serviceTag" },
+          "uniqueItems": true
+        },
+        "vanillaFallbackPrefabId": { "$ref": "#/definitions/stableId" },
+        "licenseEvidenceKey": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^example-only-[a-z0-9-]+$",
+          "description": "Fictional evidence key. A real shipped row would reference assets/LICENSE-EVIDENCE.md; examples never ship."
+        },
+        "hash": {
+          "$ref": "#/definitions/sha256",
+          "description": "Made-up sha256 of synthetic text metadata. No real asset bytes."
+        },
+        "renderOnly": {
+          "type": "boolean",
+          "description": "true means decorative visual only, never a sim endpoint."
+        },
+        "lodTier": { "type": "string", "enum": ["lod0", "lod1", "lod2"] },
+        "fidelityClass": { "type": "string", "enum": ["A", "A+"] },
+        "liveGateNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Names the deferred desk-win cs2ctl gate. Headless checks never claim live evidence."
+        },
+        "syntheticExample": {
+          "type": "boolean",
+          "enum": [true],
+          "description": "Constant true marker: this row is a fixture, not a shipped asset."
+        },
+        "wiringRef": {
+          "$ref": "#/definitions/stableId",
+          "description": "Optional A+ declarative wiring reference; no C# systems."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "renderOnly": { "const": false } }, "required": ["renderOnly"] },
+          "then": {
+            "required": ["serviceTags", "vanillaFallbackPrefabId"],
+            "properties": { "serviceTags": { "minItems": 1 } },
+            "description": "Non-render-only rows must declare service tags and a vanilla fallback."
+          }
+        },
+        {
+          "if": { "properties": { "renderOnly": { "const": true } }, "required": ["renderOnly"] },
+          "then": {
+            "properties": { "serviceTags": { "maxItems": 0 } },
+            "description": "Render-only rows carry no service tags."
+          }
+        }
+      ]
+    }
+  }
+}
