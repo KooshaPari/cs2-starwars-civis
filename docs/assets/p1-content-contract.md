@@ -114,8 +114,11 @@ and synthetic fixture `manifests/p1_assets.example.json` exercise all of these.
   characters/ships and label-only license claims are rejected.
 - **Synthetic examples never ship.** `manifests/p1_assets.example.json` is a
   fixture with fake IDs, a made-up sha256 and a `syntheticExample: true` marker.
-  It is not loaded by `scripts/check.sh`, is not referenced by any shipping
-  manifest, and must never be given a real LICENSE-EVIDENCE row. Any attempt to
+  It is not ingested as shipping content by `scripts/check.sh`, is not
+  referenced by any shipping manifest, and must never be given a real
+  LICENSE-EVIDENCE row. `check.sh` does run the standalone fixture validation
+  as required gate P1C (commit `e20d1be`); the gate validates the fixture only
+  and ships no P1 rows. Any attempt to
   treat it as a shipped asset fails the headless exclusion test and the evidence
   gate.
 - Real asset rows stay blocked until licensed source bytes and desk-win

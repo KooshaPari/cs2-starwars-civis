@@ -1,5 +1,5 @@
 {
-  "_WARNING": "SYNTHETIC EXAMPLE ONLY - NOT A SHIPPED ASSET. Fake IDs, fabricated sha256 values, fictional evidence keys. This file is NOT loaded by scripts/check.sh, is NOT referenced by any shipping manifest, and MUST NEVER receive a LICENSE-EVIDENCE.md row. Synthetic examples never ship.",
+  "_WARNING": "SYNTHETIC EXAMPLE ONLY - NOT A SHIPPED ASSET. Fake IDs, fabricated sha256 values, fictional evidence keys. This file is NOT ingested as shipping content by scripts/check.sh, is NOT referenced by any shipping manifest, and MUST NEVER receive a LICENSE-EVIDENCE.md row. scripts/check.sh runs the standalone fixture validation under gate P1C (commit e20d1be); the gate validates this fixture only and ships no P1 rows. Synthetic examples never ship.",
   "_contract": "docs/assets/p1-content-contract.md",
   "_schema": "docs/civis-mvp/schemas/p1-asset-example.schema.json",
   "entries": [

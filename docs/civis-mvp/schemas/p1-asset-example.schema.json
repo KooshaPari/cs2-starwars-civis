@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/KooshaPari/cs2-starwars-civis/docs/civis-mvp/schemas/p1-asset-example.schema.json",
   "title": "SYNTHETIC P1 asset example document (NOT shipped content)",
-  "description": "Schema for the synthetic headless fixture manifests/p1_assets.example.json. This document is a fixture exercising every required P1.1-P1.7 field with fake IDs and a fabricated hash. It is NEVER loaded by scripts/check.sh and MUST NOT be treated as shipped content or given a LICENSE-EVIDENCE.md row.",
+  "description": "Schema for the synthetic headless fixture manifests/p1_assets.example.json. This document is a fixture exercising every required P1.1-P1.7 field with fake IDs and a fabricated hash. It is not ingested as shipping content by scripts/check.sh and MUST NOT be treated as shipped content or given a LICENSE-EVIDENCE.md row; check.sh runs the standalone fixture validation under gate P1C (commit e20d1be).",
   "type": "object",
   "required": ["_WARNING", "entries"],
   "additionalProperties": false,
