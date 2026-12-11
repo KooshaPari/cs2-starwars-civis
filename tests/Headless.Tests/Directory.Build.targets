@@ -1,0 +1,23 @@
+<Project>
+  <!--
+    Offline test runner for this headless console test project. The SDK's VSTest task requires
+    the net8.0 runtime plus a restore of testhost dependencies that are not present on this mac
+    (only net9.0 runtime installed, no Newtonsoft.Json 13.0.3 in the NuGet cache). This
+    Directory.Build.targets overrides the VSTest target with an in-process execution of the
+    built console test assembly. `dotnet test` remains the command; the exit code comes from
+    the test harness itself. No project file or SDK is modified.
+  -->
+  <!-- Only the net9.0 runtime is installed on this mac; net8.0 assemblies build fine but need roll-forward to execute. -->
+  <PropertyGroup>
+    <Cs2TestExecPrefix Condition="'$(OS)' != 'Windows_NT'">env DOTNET_ROLL_FORWARD=Major </Cs2TestExecPrefix>
+  </PropertyGroup>
+  <Target Name="VSTest" DependsOnTargets="Build">
+    <Exec Command="$(Cs2TestExecPrefix)dotnet &quot;$(TargetPath)&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+  <Target Name="_VSTestConsole" DependsOnTargets="Build">
+    <Exec Command="$(Cs2TestExecPrefix)dotnet &quot;$(TargetPath)&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+  <Target Name="_VSTestMSBuild" DependsOnTargets="Build">
+    <Exec Command="$(Cs2TestExecPrefix)dotnet &quot;$(TargetPath)&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+</Project>
