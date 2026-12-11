@@ -1,19 +1,26 @@
-# Gate ledger (P0.6 skeleton)
+# Gate ledger (P0.6 skeleton + P0.12 seam)
 
-Fail-closed harness: `scripts/check.sh` (bash on mac).
+Fail-closed harness: `scripts/check.sh` (bash on mac). G8 is evaluated **per
+claimed behaviour**, never globally. A P4 gate row is deliberately **deferred
+until P4 kickoff** and must not be retroactively applied to MVP acceptance.
 
 | Gate | Status in this repo | Owner lane |
 |---|---|---|
-| G1 Manifest/schema | NOT_RUN | P0.4 |
-| G2 Asset evidence | NOT_RUN | P0.3 |
+| G1 Manifest/schema | see `scripts/check.sh` (P0.4 wiring by P0.3 lane) | P0.4 |
+| G2 Asset evidence | see `scripts/check.sh` (P0.3 wiring) | P0.3 |
 | G3 Core tests | IMPLEMENTED (net8.0) | P0.2 |
 | G4 Invariants | IMPLEMENTED via Headless.Tests | P0.2 |
 | G5 Save/load | IMPLEMENTED via Headless.Tests | P0.2 |
-| G6 Launch safety | NOT_RUN | P0.5 |
-| G7 No-space (land mode) | NOT_RUN (P0-seam assertion in tests is not the full lint) | P0.5 |
-| DI Defect injection | SCAFFOLD ONLY | P0.6, expanded in P0.5/P0.8 |
-| G8 Live evidence | NOT_APPLICABLE on mac (desk-win via cs2ctl only) | later |
-| G9-G12 | NOT_RUN (reserved) | P0.7-P0.12 / P3.5 / P4 |
+| G6 Launch safety | Scanner `tools/scan_for_direct_launch.py`: zero direct-launch pairs in `.ps1/.py/.cmd/.bat/.sh`; defect injection proven. check.sh wiring via seams snippet (P0.3 lane merge) | P0.5 |
+| G7 No-space (land mode) | Scanner `tools/no_space_lint.py --mode land`: explicit ban-path/config list, PASS; `G7(mode=space)` NOT_RUN (reserved undefined until G12); global portal/teleport/custody-shortcut ban; defect injection proven. check.sh wiring via seams snippet | P0.5/P0.8 |
+| DI Defect injection | Two independent injections proven for G6 and G7 (planted token/pair caught, removed, rescan clean, repo untouched) | P0.5/P0.6 |
+| G8 Live evidence | NOT_APPLICABLE on mac; desk-win `cs2ctl` only; **per claimed behaviour**, not global | later |
+| G9 P0 reservation seams | G9a reserved ordinal unused/un-emitted; G9b phase-scoped lint + explicit ban list + defect injection; G9c empty `space.v1` namespace roundtrip (runtime core assertion NOT_RUN until core save code in repo); G9d ADR 0001 signed; G9e ADR 0002 + lint clean; G9f this ledger. check.sh wiring via seams snippet | P0.7-P0.12 |
+| G10 ML/W&R add-on | NOT_RUN (reserved until P3 green) | P3.5 |
+| G11 Niche/overlay add-on | NOT_RUN (reserved until P3 green) | P3.5 |
+| G12 P4 entry gate | NOT_RUN and **no gate row for P4 added now**; deferred to P4 kickoff with signed guardrail amendment and P4 ADR | P4 |
+| P4 gate row | DEFERRED: not created until P4 kickoff (G12 pass) | P4 |
 
-No gate is marked PASS without a checker that actually ran. A feature with only headless
-gates is reported as "headless-verified only", never "working in game".
+No gate is marked PASS without a checker that actually ran. A feature with only
+headless gates is reported as "headless-verified only", never "working in game".
+No seam changes gameplay state, core save format or invariants (P0.7-P0.12).

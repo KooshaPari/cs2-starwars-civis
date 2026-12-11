@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "space_mode": "reserved_undefined",
+  "land_ban_paths": [
+    "src/",
+    "scripts/",
+    "tests/",
+    "tools/",
+    "mod/"
+  ],
+  "allowlist": [
+    {
+      "path": "tools/no_space_lint.py",
+      "reason": "checker source: forbidden tokens are regex data, not land-mode code"
+    },
+    {
+      "path": "tools/no_space_lint.config.json",
+      "reason": "checker config: forbidden tokens are regex data, not land-mode code"
+    },
+    {
+      "path": "tests/Headless.Tests/Program.cs",
+      "reason": "P0 seam assertion intentionally names the banned construct to assert its absence"
+    }
+  ],
+  "land_patterns": [
+    "CIVIS_DOMAIN_SPACE_",
+    "(?i)galactic[ _-]*hud",
+    "(?i)galactic[ _-]*map",
+    "(?i)orbital[ _-]*bombardment",
+    "\\bHyperspaceEngine\\b",
+    "(?i)\\boff[-_ ]?map\\b\\s*(coord|position|tile|world|vector)",
+    "(?i)\\boffmap\\b",
+    "(?i)(import|using|require|#include)[^\\n]*\\b(Alamo|EAW2|FoC|ForcesOfCorruption)\\b"
+  ],
+  "global_patterns": [
+    "(?i)\\bteleport(ation|ed|ing)?\\b",
+    "(?i)\\bportal\\b",
+    "(?i)(off[-_ ]?map|offmap)[-_ ]*custody",
+    "(?i)(custody|escrow)[-_ ]*shortcut",
+    "(?i)bypass[-_ ]*(custody|escrow|legs)"
+  ]
+}
