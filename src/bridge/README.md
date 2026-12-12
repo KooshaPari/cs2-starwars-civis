@@ -1,5 +1,7 @@
-# CS2 bridge (placeholder)
+# P2 load-proof bridge
 
-The net48 game-facing bridge belongs here. It will import `../../Mod.props` /
-`../../Mod.targets`, reference game DLLs only from `$(GameManaged)` on desk-win, and keep
-Unity ILPP enabled. Nothing in this folder is built or launched on mac in P0.
+Minimal net48 `Game.Modding.IMod` module for the companion-mod build-and-load lane.
+Contract is recovered from the operator's own source repo on desk (no decompilation):
+`C:\Users\koosh\CodeProjects\War-Skylines-II\src\Wsii.P1H\Mod.cs` lines 10-16, 25, 56, 116-150.
+
+Build on desk-win with FX MSBuild 4.8, passing `$(GameManaged)` if the default path differs.
