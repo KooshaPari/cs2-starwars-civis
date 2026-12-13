@@ -33,4 +33,22 @@
   </ItemGroup>
 
   <Import Project="../../Mod.targets" />
+
+  <!--
+    Deliberate ILPP opt-out for this bridge. Upstream Mod.targets runs ModPostProcessor
+    (Unity.Entities ILPP) unconditionally after AfterBuild. On desk-win it throws
+    ArgumentNullException('source') then MSB3073 for this assembly. The bridge is a pure
+    IMod load stub with no ECS jobs, systems, or aspects, so ILPP has nothing to rewrite.
+    This same-name target overrides the upstream RunModPostProcessor (the override pattern
+    Mod.targets documents). It runs only when CsiiRunModPostProcessor=true.
+  -->
+  <PropertyGroup>
+    <CsiiRunModPostProcessor Condition="'$(CsiiRunModPostProcessor)' == ''">false</CsiiRunModPostProcessor>
+  </PropertyGroup>
+
+  <Target Name="RunModPostProcessor" AfterTargets="AfterBuild" Condition="'$(NeedBuild)' == 'true' and '$(CsiiRunModPostProcessor)' == 'true'">
+    <Error Condition="!Exists('$(ModPostProcessorFullPath)')" Text="Post processor not found, please check the path: $(ModPostProcessorFullPath)" />
+    <Message Text="Run post processor: $(ModPostProcessorArgs)" Importance="high" />
+    <Exec Command="$(ModPostProcessorArgs)" LogStandardErrorAsError="true" />
+  </Target>
 </Project>
