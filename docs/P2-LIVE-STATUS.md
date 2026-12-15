@@ -1,28 +1,28 @@
-# P2 Live Status (FAIL-CLOSED)
+# P2 Live Status
 
-Consolidated status of the net48 bridge build-and-load lane (operator choice C).
-Full report: `~/CodeProjects/temp/swmod-p2/P2-FINAL-REPORT.md`.
-
-## What passed
-
-- `[desk-win]` C# compile of the net48 bridge: `Cs2StarWarsCivisBridge.dll`, 5,632 B, SHA-256 `1FC56479750C822A212D57A1BD9468B2285D9002771B0E93BCC702521FBAC50F`.
-- `[desk-win]` Teardown: `cs2ctl stop` returned `not running`; final `game_pids=[]`, `mod_log_present=false`. No direct `Cities2.exe` launch ever.
-
-## What failed / is unproven
-
-- `[desk-win]` Full ILPP build: exit 1. Desk `CSII_TOOLPATH` routed repo props into the game ILPP chain; `Unity.Entities.CodeGen` threw `ArgumentNullException('source')`, then `MSB3073` (ModPostProcessor exit -1).
-- `[desk-win]` Live OnLoad: **MOD_LOAD_NOT_PROVEN**. Corrected rerun (wrapper cap 300s > driver `--timeout 180`): `launch` via `steam://rungameid/949230` exit 0; `play --timeout 180` DRIVER EXIT 3 (`launcher window not found`, 182.2s); `await-mod --timeout 180` DRIVER EXIT 3 (`timeout waiting for mod OnLoad`, 180.3s); `bridge.log` absent before and after; no `OnLoad exit`; heartbeat `GameSimulation=0 LateUpdate=0`.
-- `[desk-win]` P2.1-P2.5 (skylane, airport, VFX, zone, structural): NOT_PRESENT. No behavior evidence fabricated.
-- `[mac]` Push: BLOCKED. No git remote configured (`git push` exit 128). Branch `feat/p2-net48-bridge` is local-only.
+Consolidated status of the net48 bridge build-and-load lane. Latest proof: `~/CodeProjects/temp/swmod-p2/P2-LIVE-BUILD-v6.md`. Earlier fail-closed history: `~/CodeProjects/temp/swmod-p2/P2-FINAL-REPORT.md`.
 
 ## Verdict
 
-P2 FAIL-CLOSED: MOD_LOAD_NOT_PROVEN, full ILPP build FAIL, push BLOCKED, teardown PASS, P2.1-P2.5 NOT_PRESENT.
+**P2 load gate: PASS.** `MOD_LOAD_PROVEN` under the v4 stale-proof protocol, produced by our own lane on 2026-12-15T09:18:49Z. Full ILPP build PASS, repo pushed to public origin, teardown PASS. P2.1-P2.5 behavior evidence is still NOT_PRESENT (the bridge is a load-proof stub, not the feature mod).
 
-## Open operator decisions
+## What passed
 
-1. `[mac]` Where to push `feat/p2-net48-bridge` (no remote configured).
-2. `[desk-win]` Launcher window never appeared; further live runs are not useful until the Paradox launcher is reachable.
-3. `[desk-win]` `cs2ctl.py` patch left applied (hash `1E5E3CC9...05B2`) with backup `cs2ctl.py.bak-p2-bridge` (original `0A2FF54D...A8ED86`): keep or revert.
+- `[desk-win]` Full net48 bridge build: exit 0, 0 warnings/errors, after commit `009be81` opted the ECS-free IMod stub out of the CSII ILPP post-processor. `scripts/check.sh` [mac] passes.
+- `[desk-win]` Deployed DLL `Cs2StarWarsCivisBridge.dll`, 5,632 B, SHA-256 `1FC56479750C822A212D57A1BD9468B2285D9002771B0E93BCC702521FBAC50F`.
+- `[desk-win]` Agent-controlled live load (v6): one-shot interactive-session task ran `cs2ctl launch` -> `play` -> `await-mod`. Steam accepted app 949230 (dowser.exe up), `play` invoked PLAY, Cities2 pid 27944 started after the launch marker. `await-mod` exit 0 with a fresh `[Cs2Bridge] OnLoad exit` at `2026-12-15T09:18:49.972Z`, strictly after marker `2026-12-15T09:16:18.768Z`. Game's own `Modding.log`: `Loaded Cs2StarWarsCivisBridge ... in 26.034ms`.
+- `[desk-win]` Teardown: `cs2ctl stop --force` killed only our pid 27944; final `game_pids=[]`, no launcher processes, one-shot task deleted. No direct `Cities2.exe` launch ever.
+- `[mac]` Push: origin `https://github.com/KooshaPari/cs2-starwars-civis.git` (public), branch `feat/p2-net48-bridge` tracked to `origin/feat/p2-net48-bridge`.
 
-`[verify]` marks unresolved root-cause questions (launcher non-appearance vs ILPP failure vs mod enablement); no deeper cause is asserted as proven.
+## What is still unproven / not present
+
+- `[desk-win]` P2.1-P2.5 (skylane, airport, VFX, zone, structural): NOT_PRESENT. The bridge is a load-proof stub (OnLoad enter/exit only). No gameplay behavior, heartbeat ticks, or WSII/Civis leg integration was implemented or tested. The load verdict must not be read as P2.1-P2.5 completion.
+- `[verify]` Earlier fail-closed roots remain unproven as causes (launcher non-appearance over ssh/steam://, ILPP `ArgumentNullException('source')` under `CSII_TOOLPATH`). The v6 interactive-session method bypassed the launcher issue; the ILPP issue was fixed by opting the stub out. No deeper cause is asserted as proven.
+
+## History (superseded)
+
+Earlier runs v1-v4 were fail-closed (launcher window not found, Steam ignoring steam:// from a non-interactive session, stale-proof validation). Run v5 (`otter`) failed mid-launch after Steam accepted the launch but before Cities2 started; a read-only leftover check found CLEAN (`P2-LEFTOVER-CHECK.md`). Run v6 produced the proof above. Operator's own 12/13 10:28Z Steam run remains strong observed evidence but was not agent-controlled.
+
+## Driver
+
+`C:\Users\koosh\CodeProjects\War-Skylines-II\tools\cs2ctl.py` (v4 stale-proof, SHA `9bd3d55330e2ae14a38d40ebc4e46446fa5677c73e52b31cb86cff852fe86ca3`) on [desk-win]. Not in this repo; no commits to it. Running `launch`/`play` from a plain ssh session is unreliable; the working method is a one-shot interactive scheduled task under the logged-in user (`/RU koosh /IT`, no password).
