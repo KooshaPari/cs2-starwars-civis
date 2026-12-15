@@ -6,6 +6,8 @@ Consolidated status of the net48 bridge build-and-load lane. Latest proof: `~/Co
 
 **P2 load gate: PASS.** `MOD_LOAD_PROVEN` under the v4 stale-proof protocol, produced by our own lane on 2026-12-15T09:18:49Z. Full ILPP build PASS, repo pushed to public origin, teardown PASS. P2.1-P2.5 behavior evidence is still NOT_PRESENT (the bridge is a load-proof stub, not the feature mod).
 
+**P2 close verdict (operator A, 2026-12-15):** P2 is closed as load-proof complete. The P2.0 API gate remains PARTIAL / NOT PASSED after a broader 23-assembly metadata-only scan (`docs/P2-API-JUDGMENT.md`, raw dump `docs/P2-API-EVIDENCE-v3.txt`): no zone-registration, airport/sortie, network-system, or prefab-initializer endpoint was found. P2.1-P2.5 are BLOCKED and NOT_STARTED, not in progress. This verdict must not be read as feature completion.
+
 ## What passed
 
 - `[desk-win]` Full net48 bridge build: exit 0, 0 warnings/errors, after commit `009be81` opted the ECS-free IMod stub out of the CSII ILPP post-processor. `scripts/check.sh` [mac] passes.

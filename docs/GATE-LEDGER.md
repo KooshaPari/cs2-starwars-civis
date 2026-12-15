@@ -20,6 +20,9 @@ until P4 kickoff** and must not be retroactively applied to MVP acceptance.
 | G11 Niche/overlay add-on | NOT_RUN (reserved until P3 green) | P3.5 |
 | G12 P4 entry gate | NOT_RUN and **no gate row for P4 added now**; deferred to P4 kickoff with signed guardrail amendment and P4 ADR | P4 |
 | P4 gate row | DEFERRED: not created until P4 kickoff (G12 pass) | P4 |
+| P2 load | PASS: MOD_LOAD_PROVEN 2026-12-15T09:18:49Z via interactive-session cs2ctl launch, fresh OnLoad exit after marker, Modding.log confirmation, clean teardown. Host bridge only, not any P2 feature. See `docs/P2-LIVE-STATUS.md` | P2 |
+| P2.0 API surface | PARTIAL / NOT PASSED: broader metadata-only scan (23 assemblies, 13,018 types) found ZonePrefab/ZoneSystem types but no zone-registration, airport/sortie, network-system, or prefab-initializer endpoint. See `docs/P2-API-JUDGMENT.md` + `docs/P2-API-EVIDENCE-v3.txt` | P2 |
+| P2.1-P2.5 features | BLOCKED: hard P2.0 prerequisite unmet; no authoritative endpoints, no headless feature tests, no live feature evidence. NOT started | P2 |
 
 No gate is marked PASS without a checker that actually ran. A feature with only
 headless gates is reported as "headless-verified only", never "working in game".

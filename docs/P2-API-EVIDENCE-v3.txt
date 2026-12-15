@@ -1,0 +1,154 @@
+SOURCE=managed assemblies Game.* / Colossal.* METADATA_ONLY=true IL_BODIES=false GAME_CONTENT=false
+MANAGED=C:\Program Files (x86)\Steam\steamapps\common\Cities Skylines II\Cities2_Data\Managed
+ASSEMBLIES_SCANNED=23
+  SCAN Colossal.AssetPipeline.dll
+  SCAN Colossal.AssetPipeline.Native.dll
+  SCAN Colossal.ATL.dll
+  SCAN Colossal.Collections.dll
+  SCAN Colossal.Core.dll
+  SCAN Colossal.Core.TestScenarios.dll
+  SCAN Colossal.IO.AssetDatabase.dll
+  SCAN Colossal.IO.dll
+  SCAN Colossal.Localization.dll
+  SCAN Colossal.Logging.dll
+  SCAN Colossal.Mathematics.dll
+  SCAN Colossal.Mono.Cecil.dll
+  SCAN Colossal.OdinSerializer.dll
+  SCAN Colossal.PSI.Common.dll
+  SCAN Colossal.PSI.Discord.dll
+  SCAN Colossal.PSI.PdxSdk.dll
+  SCAN Colossal.PSI.Steamworks.dll
+  SCAN Colossal.TestFramework.dll
+  SCAN Colossal.UI.Binding.dll
+  SCAN Colossal.UI.dll
+  SCAN Game.ArtPipeline.dll
+  SCAN Game.dll
+  SCAN Game.TestScenarios.dll
+NEEDLES=Airport,AirportSystem,AirportBuilding,Airbase,RegisterZone,ZoneRegistration,ZonePrefab,ZoneSystem,EntityPrefab,IPrefabInitializer,ServiceBinding,AddPrefab,NetworkSystem,PathfindSystem,TransportNetwork,Skylane,Flight,Sortie
+
+==== ASSEMBLY Colossal.AssetPipeline.dll ====
+TYPE_COUNT=313
+
+==== ASSEMBLY Colossal.AssetPipeline.Native.dll ====
+TYPE_COUNT=27
+
+==== ASSEMBLY Colossal.ATL.dll ====
+TYPE_COUNT=175
+
+==== ASSEMBLY Colossal.Collections.dll ====
+TYPE_COUNT=80
+
+==== ASSEMBLY Colossal.Core.dll ====
+TYPE_COUNT=542
+
+==== ASSEMBLY Colossal.Core.TestScenarios.dll ====
+TYPE_COUNT=45
+
+==== ASSEMBLY Colossal.IO.AssetDatabase.dll ====
+TYPE_COUNT=339
+
+==== ASSEMBLY Colossal.IO.dll ====
+TYPE_COUNT=78
+
+==== ASSEMBLY Colossal.Localization.dll ====
+TYPE_COUNT=37
+
+==== ASSEMBLY Colossal.Logging.dll ====
+TYPE_COUNT=28
+
+==== ASSEMBLY Colossal.Mathematics.dll ====
+TYPE_COUNT=34
+
+==== ASSEMBLY Colossal.Mono.Cecil.dll ====
+TYPE_COUNT=654
+
+==== ASSEMBLY Colossal.OdinSerializer.dll ====
+TYPE_COUNT=316
+
+==== ASSEMBLY Colossal.PSI.Common.dll ====
+TYPE_COUNT=147
+
+==== ASSEMBLY Colossal.PSI.Discord.dll ====
+TYPE_COUNT=13
+
+==== ASSEMBLY Colossal.PSI.PdxSdk.dll ====
+TYPE_COUNT=102
+
+==== ASSEMBLY Colossal.PSI.Steamworks.dll ====
+TYPE_COUNT=28
+
+==== ASSEMBLY Colossal.TestFramework.dll ====
+TYPE_COUNT=45
+
+==== ASSEMBLY Colossal.UI.Binding.dll ====
+TYPE_COUNT=87
+
+==== ASSEMBLY Colossal.UI.dll ====
+TYPE_COUNT=92
+
+==== ASSEMBLY Game.ArtPipeline.dll ====
+TYPE_COUNT=99
+
+==== ASSEMBLY Game.dll ====
+TYPE_COUNT=9549
+TYPE Game.dll :: Game.Prefabs.ZonePrefab attrs=Public, BeforeFieldInit needles=ZonePrefab
+  FIELD m_AreaType : Game.Zones.AreaType attrs=Public
+  FIELD m_Color : UnityEngine.Color attrs=Public
+  FIELD m_Edge : UnityEngine.Color attrs=Public
+  FIELD m_Office : bool attrs=Public
+  METHOD GetPrefabComponents SIG_ERROR BadImageFormatException attrs=Public, Virtual, HideBySig
+  METHOD GetBuildingPrefabComponents SIG_ERROR BadImageFormatException attrs=Public, HideBySig
+  METHOD GetBuildingArchetypeComponents SIG_ERROR BadImageFormatException attrs=Public, HideBySig
+  METHOD InitializeBuilding instance void(Unity.Entities.EntityManager, Unity.Entities.Entity, Game.Prefabs.BuildingPrefab, byte) attrs=Public, HideBySig
+  METHOD get_modTags SIG_ERROR BadImageFormatException attrs=Public, Virtual, HideBySig, SpecialName
+  METHOD .ctor instance void() attrs=Public, HideBySig, SpecialName, RTSpecialName
+TYPE Game.dll :: Game.Prefabs.ZonePrefabInitializeSystem attrs=Public, BeforeFieldInit needles=ZonePrefab
+  METHOD OnCreate instance void() attrs=Family, Virtual, HideBySig
+  METHOD OnUpdate instance void() attrs=Family, Virtual, HideBySig
+  METHOD OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig
+  METHOD .ctor instance void() attrs=Public, HideBySig, SpecialName, RTSpecialName
+TYPE Game.dll :: Game.Prefabs.ZoneSystem attrs=Public, BeforeFieldInit needles=ZoneSystem
+  METHOD OnCreate instance void() attrs=Family, Virtual, HideBySig
+  METHOD OnDestroy instance void() attrs=Family, Virtual, HideBySig
+  METHOD OnUpdate instance void() attrs=Family, Virtual, HideBySig
+  METHOD OnGameLoaded instance void(Colossal.Serialization.Entities.Context) attrs=Family, Virtual, HideBySig
+  METHOD OnGamePreload instance void(Colossal.Serialization.Entities.Purpose, Game.GameMode) attrs=Family, Virtual, HideBySig
+  METHOD SetZoneAlpha instance void(string, float, float) attrs=Public, HideBySig
+  METHOD GetZoneAlpha instance void(Game.Prefabs.ZonePrefab, ref float, ref float) attrs=Public, HideBySig
+  METHOD GetZoneCategory static string(Game.Prefabs.ZonePrefab) attrs=Public, Static, HideBySig
+  METHOD GetPrefabs instance Game.Prefabs.ZonePrefabs() attrs=Public, HideBySig
+  METHOD AddPrefabsReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig
+  METHOD GetPrefab instance Unity.Entities.Entity(Game.Zones.ZoneType) attrs=Public, HideBySig
+  METHOD OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig
+  METHOD .ctor instance void() attrs=Public, HideBySig, SpecialName, RTSpecialName
+TYPE Game.dll :: Game.Prefabs.ZonePrefabs attrs=Public, SequentialLayout, Sealed, BeforeFieldInit needles=ZonePrefab
+  METHOD .ctor SIG_ERROR BadImageFormatException attrs=Public, HideBySig, SpecialName, RTSpecialName
+  METHOD get_Item instance Unity.Entities.Entity(Game.Zones.ZoneType) attrs=Public, HideBySig, SpecialName
+
+==== ASSEMBLY Game.TestScenarios.dll ====
+TYPE_COUNT=188
+TYPE Game.TestScenarios.dll :: <TestInternationalAirport01>d__24 attrs=NestedPrivate, Sealed, BeforeFieldInit needles=Airport
+  FIELD <>1__state : int attrs=Public
+  FIELD <>t__builder : System.Runtime.CompilerServices.AsyncTaskMethodBuilder attrs=Public
+  FIELD <>4__this : Game.Debug.Tests.TestScenarioAssetImporter attrs=Public
+
+AUDIT_BEGIN
+VERIFIED_PRESENT Airport hits=1 first=Game.TestScenarios.dll:<TestInternationalAirport01>d__24
+NOT_FOUND_anywhere_scanned AirportSystem
+NOT_FOUND_anywhere_scanned AirportBuilding
+NOT_FOUND_anywhere_scanned Airbase
+NOT_FOUND_anywhere_scanned RegisterZone
+NOT_FOUND_anywhere_scanned ZoneRegistration
+VERIFIED_PRESENT ZonePrefab hits=3 first=Game.dll:Game.Prefabs.ZonePrefab ; Game.dll:Game.Prefabs.ZonePrefabInitializeSystem ; Game.dll:Game.Prefabs.ZonePrefabs
+VERIFIED_PRESENT ZoneSystem hits=1 first=Game.dll:Game.Prefabs.ZoneSystem
+NOT_FOUND_anywhere_scanned EntityPrefab
+NOT_FOUND_anywhere_scanned IPrefabInitializer
+NOT_FOUND_anywhere_scanned ServiceBinding
+NOT_FOUND_anywhere_scanned AddPrefab
+NOT_FOUND_anywhere_scanned NetworkSystem
+NOT_FOUND_anywhere_scanned PathfindSystem
+NOT_FOUND_anywhere_scanned TransportNetwork
+NOT_FOUND_anywhere_scanned Skylane
+NOT_FOUND_anywhere_scanned Flight
+NOT_FOUND_anywhere_scanned Sortie
+AUDIT_END TOTAL_TYPES_SCANNED=13018
