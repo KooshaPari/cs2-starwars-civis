@@ -28,6 +28,12 @@ cd "$ROOT" || exit 2
 # P33 is a separate required gate for the P3.3 missions/IADS contract
 # fixtures only (standalone net8.0 console tests in tests/P33.Tests);
 # it does not renumber any G-gate and does not claim any live gameplay evidence.
+# P32L is a required gate for the thin P3.2 logistics adapter layer tests
+# (tests/P32.Layer.Tests); it exercises the repo-owned adapter over the pinned
+# core. It does not claim live gameplay evidence.
+# P33L is a required gate for the thin P3.3 missions/IADS adapter layer tests
+# (tests/P33.Layer.Tests); it exercises the repo-owned adapter over the pinned
+# core. It does not claim live gameplay evidence.
 G1_VERDICT="NOT_RUN"; G1_DETAIL="manifest/schema gate not executed"
 G2_VERDICT="NOT_RUN"; G2_DETAIL="license gate not executed"
 G3_VERDICT="NOT_RUN"; G3_DETAIL="core build not executed"
@@ -47,9 +53,11 @@ P1M_VERDICT="NOT_RUN"; P1M_DETAIL="P1 shipping manifest gate not executed"
 P31_VERDICT="NOT_RUN"; P31_DETAIL="P3.1 adapter contract gate not executed"
 P32_VERDICT="NOT_RUN"; P32_DETAIL="P3 convoy custody/escrow/FIFO gate not executed"
 P33_VERDICT="NOT_RUN"; P33_DETAIL="P3.3 missions/IADS gate not executed"
+P32L_VERDICT="NOT_RUN"; P32L_DETAIL="P3.2 logistics adapter layer gate not executed"
+P33L_VERDICT="NOT_RUN"; P33L_DETAIL="P3.3 missions/IADS adapter layer gate not executed"
 
 # Required gates must be PASS. Deferred gates must stay NOT_RUN (never PASS).
-REQUIRED_GATES="G1 G2 G3 G4 G5 G6 G7 G9 DI P1C P1M P31 P32 P33"
+REQUIRED_GATES="G1 G2 G3 G4 G5 G6 G7 G9 DI P1C P1M P31 P32 P33 P32L P33L"
 DEFERRED_GATES="G7SPACE G8 G10 G11 G12"
 GATES="$REQUIRED_GATES $DEFERRED_GATES"
 
@@ -133,6 +141,30 @@ run_p33_contract_gate() {
     P33_VERDICT="PASS"; P33_DETAIL="P3.3 missions/IADS contract fixtures green (see artifacts/check-p33.log)"
   else
     P33_VERDICT="FAIL"; P33_DETAIL="P3.3 missions/IADS build/test failed or project missing (see artifacts/check-p33.log)"
+  fi
+}
+
+run_p32l_layer_gate() {
+  local log="$ROOT/artifacts/check-p32l.log"
+  mkdir -p "$ROOT/artifacts" || exit 2
+  if [ -f tests/P32.Layer.Tests/P32.Layer.Tests.csproj ] \
+     && dotnet build tests/P32.Layer.Tests/P32.Layer.Tests.csproj -c Release -f net8.0 >"$log" 2>&1 \
+     && dotnet test tests/P32.Layer.Tests/P32.Layer.Tests.csproj -c Release -f net8.0 --no-build >>"$log" 2>&1; then
+    P32L_VERDICT="PASS"; P32L_DETAIL="P3.2 logistics adapter layer fixtures green (see artifacts/check-p32l.log)"
+  else
+    P32L_VERDICT="FAIL"; P32L_DETAIL="P3.2 logistics adapter layer build/test failed or project missing (see artifacts/check-p32l.log)"
+  fi
+}
+
+run_p33l_layer_gate() {
+  local log="$ROOT/artifacts/check-p33l.log"
+  mkdir -p "$ROOT/artifacts" || exit 2
+  if [ -f tests/P33.Layer.Tests/P33.Layer.Tests.csproj ] \
+     && dotnet build tests/P33.Layer.Tests/P33.Layer.Tests.csproj -c Release -f net8.0 >"$log" 2>&1 \
+     && dotnet test tests/P33.Layer.Tests/P33.Layer.Tests.csproj -c Release -f net8.0 --no-build >>"$log" 2>&1; then
+    P33L_VERDICT="PASS"; P33L_DETAIL="P3.3 missions/IADS adapter layer fixtures green (see artifacts/check-p33l.log)"
+  else
+    P33L_VERDICT="FAIL"; P33L_DETAIL="P3.3 missions/IADS adapter layer build/test failed or project missing (see artifacts/check-p33l.log)"
   fi
 }
 
@@ -296,6 +328,8 @@ run_p1_shipping_manifest_gate
 run_p31_contract_gate
 run_p32_contract_gate
 run_p33_contract_gate
+run_p32l_layer_gate
+run_p33l_layer_gate
 run_g2_license_gate
 run_g3_core_tests
 run_g4_g5_from_test_log
