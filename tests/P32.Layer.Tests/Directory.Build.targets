@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Cs2TestExecPrefix Condition="'$(OS)' != 'Windows_NT'">env DOTNET_ROLL_FORWARD=Major </Cs2TestExecPrefix>
+  </PropertyGroup>
+  <Target Name="VSTest" DependsOnTargets="Build">
+    <Exec Command="$(Cs2TestExecPrefix)dotnet &quot;$(TargetPath)&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+  <Target Name="_VSTestConsole" DependsOnTargets="Build">
+    <Exec Command="$(Cs2TestExecPrefix)dotnet &quot;$(TargetPath)&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+  <Target Name="_VSTestMSBuild" DependsOnTargets="Build">
+    <Exec Command="$(Cs2TestExecPrefix)dotnet &quot;$(TargetPath)&quot;" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+</Project>
