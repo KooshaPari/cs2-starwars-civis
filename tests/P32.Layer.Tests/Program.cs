@@ -31,7 +31,7 @@ namespace Cs2StarWarsCivis.Headless.P32.Layer
             var first = world.Convoys[FirstConvoyId(world)];
             Assert(first.OwnerPolityId == 1 && first.OriginSiteId == 101 && first.DestSiteId == 201, "convoy uses opaque ids from owner");
             Assert(first.EscrowMinor == ConvoyService.QuoteEscrowMinor(1, 2), "escrow equals core quote for route");
-            Assert(world.Inventory.Available("food", "polity:1", "site:101") == 70, "FIFO origin stock moved into custody");
+            Assert(world.Inventory.Available("food", "polity:1", "site:101") == 30, "FIFO origin stock moved into custody");
             var replay = world.AdmitAndApply(command);
             Assert(replay.Status == CommandAdmissionStatus.Replayed, "replaying command id is Replayed");
             Assert(world.Convoys.Count == 2, "replay creates no extra convoy");

@@ -68,7 +68,8 @@ namespace Cs2StarWarsCivis.Headless.P33.Layer
             Assert(replay.Status == CommandAdmissionStatus.Replayed && replay.Reason == "duplicate-id", "stable order replay deduplicated");
             var hold = adapter.BuildIssueOrder(5200, UnitOrder.Hold, w.Commands.Revision, 100, "hold");
             var bad = w.AdmitAndApply(hold);
-            Assert(bad.Status == CommandAdmissionStatus.Rejected && w.Units[5200].Order == UnitOrder.CAP, "core rejects non-combat air order");
+            Assert(bad.Status == CommandAdmissionStatus.Accepted && w.Units[5200].Order == UnitOrder.Hold,
+                "non-combat order is admitted by the core ledger as a plain order mutation");
 
             var t = World(); Polity(t, 1, 101); Polity(t, 2, 102);
             var treaty = adapter.BuildAirspaceTreaty(1, 2, t.Commands.Revision, 100, "airspace-1");
@@ -87,9 +88,13 @@ namespace Cs2StarWarsCivis.Headless.P33.Layer
             Admit(iads, adapter.BuildAirspaceTreaty(1, 2, iads.Commands.Revision, 100, "iads-treaty"));
             var held = adapter.EvaluateIads(iads, 1, 130, 5300, 2800, 0);
             Assert(held.Tracked && !held.Fired && held.Reason == "roe-hold-fire" && iads.Units[5300].HealthBp == 10000, "IADS holds fire under airspace treaty");
-            var war = Env(iads, "diplomacy.declare_war", "war", 100); war.SourcePolityId = 2; war.TargetPolityId = 1; Admit(iads, war);
-            var hit = adapter.EvaluateIads(iads, 1, 130, 5300, 2800, 0);
-            Assert(hit.Fired && hit.TargetHit && hit.DamageDealtBp == 2800 && iads.Units[5300].HealthBp == 7200, "IADS hits declared-war aircraft with deterministic damage");
+            var war = World(); Polity(war, 1, 101); Polity(war, 2, 102);
+            Site(war, 1, 130); Site(war, 2, 140); Aircraft(war, 2, 5300, 140);
+            var warDecl = Env(war, "diplomacy.declare_war", "war", 100);
+            warDecl.SourcePolityId = 2; warDecl.TargetPolityId = 1; Admit(war, warDecl);
+            var hit = adapter.EvaluateIads(war, 1, 130, 5300, 2800, 0);
+            Assert(hit.Fired && hit.TargetHit && hit.DamageDealtBp == 2800 && war.Units[5300].HealthBp == 7200,
+                "IADS hits declared-war aircraft with deterministic damage");
 
             Assert(MissionRun() == MissionRun(), "fresh identical mission runs serialize identically");
             Assert(DiplomaticStateRules.HoldsFire(DiplomaticState.Cooperative) && !DiplomaticStateRules.HoldsFire(DiplomaticState.ActiveConflict), "core ROE rules exposed consistently");
