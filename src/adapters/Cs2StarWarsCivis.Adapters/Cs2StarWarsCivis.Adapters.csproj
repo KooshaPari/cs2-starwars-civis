@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <NuGetAudit>false</NuGetAudit>
+    <AssemblyName>Cs2StarWarsCivis.Adapters</AssemblyName>
+    <RootNamespace>Cs2StarWarsCivis.Adapters</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="/Users/kooshapari/.gemini/antigravity-cli/scratch/war-skylines-ii-civis/War-Skylines-II/src/Wsii.Civis.Core/Wsii.Civis.Core.csproj" />
+  </ItemGroup>
+</Project>

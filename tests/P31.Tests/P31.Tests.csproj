@@ -12,6 +12,7 @@
     <EnableUnityILPP>false</EnableUnityILPP>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../src/adapters/Cs2StarWarsCivis.Adapters/Cs2StarWarsCivis.Adapters.csproj" />
     <ProjectReference Include="/Users/kooshapari/.gemini/antigravity-cli/scratch/war-skylines-ii-civis/War-Skylines-II/src/Wsii.Civis.Core/Wsii.Civis.Core.csproj" />
   </ItemGroup>
 </Project>

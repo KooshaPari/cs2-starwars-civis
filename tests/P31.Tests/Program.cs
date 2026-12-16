@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
+using Cs2StarWarsCivis.Adapters;
 using Wsii.Civis.Core;
 
 namespace Cs2StarWarsCivis.Headless.P31
@@ -26,6 +27,10 @@ namespace Cs2StarWarsCivis.Headless.P31
             TestRaiderHostilityComesFromCore();
             TestMutationOnlyThroughEnvelope();
             TestNamingIsManifestSwitchOnly();
+            TestFactionAdapterDeterminism();
+            TestFactionAdapterProfileSwitchOnlyChangesName();
+            TestFactionAdapterRaiderHostilityComesFromCore();
+            TestFactionAdapterAdmissionAndPhysicalHq();
             Console.WriteLine("PASS Cs2StarWarsCivis.Headless.P31 checks=" + _checks);
             return 0;
         }
@@ -283,6 +288,120 @@ namespace Cs2StarWarsCivis.Headless.P31
             Assert(world.Polities.ContainsKey(cmd.SourcePolityId) && world.Sites.ContainsKey(cmd.SiteId),
                 "core addresses state by opaque ids regardless of label");
             Assert(world.Polities[1].Name == "Polity-One", "label remains a string payload value");
+            world.AssertAllInvariants();
+        }
+
+        private static FactionDefinition Faction(
+            uint polityId, uint siteId, FactionArchetype archetype)
+        {
+            return new FactionDefinition
+            {
+                PolityId = polityId,
+                SiteId = siteId,
+                Archetype = archetype,
+                NameKey = "polity",
+                TileX = (int)(10 + polityId),
+                TileY = 20
+            };
+        }
+
+        private static string Serialize(CivisCommandEnvelope envelope)
+        {
+            return JsonSerializer.Serialize(envelope);
+        }
+
+        private static void TestFactionAdapterDeterminism()
+        {
+            string root = FindRepoRoot();
+            var adapter = new FactionAdapter(new NamingProfile(root, "starwars"));
+            var def = Faction(7, 707, FactionArchetype.Lord);
+            var first = adapter.BuildSpawnEnvelope(def, 0, 0);
+            var second = adapter.BuildSpawnEnvelope(def, 0, 0);
+            Assert(Serialize(first) == Serialize(second),
+                "adapter envelope is deterministic for identical inputs");
+            Assert(first.CommandId == FactionAdapter.BuildCommandId(def),
+                "command id is derived from archetype and opaque ids");
+            Assert(first.CommandId == second.CommandId,
+                "command id is stable across builds");
+            Assert(first.Type == "god.spawn_polity" && first.ActorKind == CommandActorKind.God,
+                "adapter emits a god-sponsored spawn envelope");
+            Assert(first.PolityType == PolityType.Lord
+                   && first.PolityFlags == (PolityFlags.AiEnabled | PolityFlags.TradeEnabled),
+                "adapter maps archetype and flags onto pinned core values");
+            Assert(first.TileX == def.TileX && first.TileY == def.TileY,
+                "adapter carries real on-map tile coordinates");
+        }
+
+        private static void TestFactionAdapterProfileSwitchOnlyChangesName()
+        {
+            string root = FindRepoRoot();
+            var def = Faction(8, 808, FactionArchetype.LocalFaction);
+            var starwars = new FactionAdapter(new NamingProfile(root, "starwars"))
+                .BuildSpawnEnvelope(def, 0, 0);
+            var generic = new FactionAdapter(new NamingProfile(root, "generic"))
+                .BuildSpawnEnvelope(def, 0, 0);
+            Assert(starwars.Name == "faction" && generic.Name == "polity",
+                "profile switch changes only the resolved label");
+            Assert(starwars.CommandId == generic.CommandId,
+                "command id is profile-independent");
+            Assert(starwars.Schema == generic.Schema && starwars.Version == generic.Version
+                   && starwars.Type == generic.Type && starwars.CityId == generic.CityId
+                   && starwars.SourcePolityId == generic.SourcePolityId
+                   && starwars.SiteId == generic.SiteId && starwars.TileX == generic.TileX
+                   && starwars.TileY == generic.TileY && starwars.PrefabId == generic.PrefabId
+                   && starwars.PolityType == generic.PolityType
+                   && starwars.PolityFlags == generic.PolityFlags,
+                "no core field changes when the naming profile flips");
+        }
+
+        private static void TestFactionAdapterRaiderHostilityComesFromCore()
+        {
+            string root = FindRepoRoot();
+            var adapter = new FactionAdapter(new NamingProfile(root, "starwars"));
+            var world = new CivisWorldState();
+            var lord = adapter.BuildSpawnEnvelope(Faction(1, 101, FactionArchetype.Lord), 0, 0);
+            var raider = adapter.BuildSpawnEnvelope(Faction(3, 103, FactionArchetype.Raider), 1, 0);
+            Assert(world.AdmitAndApply(lord).Status == CommandAdmissionStatus.Accepted,
+                "adapter lord envelope admitted by core");
+            Assert(world.AdmitAndApply(raider).Status == CommandAdmissionStatus.Accepted,
+                "adapter raider envelope admitted by core");
+
+            var hostile = world.GetOrCreateRelation(1, 3);
+            Assert(hostile.State == DiplomaticState.ActiveConflict && hostile.Standing == -600
+                   && hostile.ActiveCasusBelli == CasusBelli.RetaliationStrike,
+                "core seeds raider hostility from the archetype, not the adapter");
+            Assert(world.GetOrCreateRelation(0, 1).State == DiplomaticState.Cooperative,
+                "non-raider adapter pair stays cooperative by core default");
+            Assert(world.Sites[103].Type == SiteType.RaiderCamp,
+                "core types the raider HQ from the archetype");
+            world.AssertAllInvariants();
+        }
+
+        private static void TestFactionAdapterAdmissionAndPhysicalHq()
+        {
+            string root = FindRepoRoot();
+            var adapter = new FactionAdapter(new NamingProfile(root, "starwars"));
+            var def = Faction(5, 505, FactionArchetype.Lord);
+            var envelope = adapter.BuildSpawnEnvelope(def, 0, 0);
+            var world = new CivisWorldState();
+            Assert(world.AdmitAndApply(envelope).Status == CommandAdmissionStatus.Accepted,
+                "adapter envelope admitted through the core ledger");
+            Assert(world.Commands.Revision == 1 && world.Polities.Count == 2,
+                "accepted adapter command advances revision once and adds one polity");
+
+            var replay = world.AdmitAndApply(adapter.BuildSpawnEnvelope(def, 1, 0));
+            Assert(replay.Status == CommandAdmissionStatus.Replayed && replay.Reason == "duplicate-id",
+                "stable adapter command id replays through the core ledger");
+            Assert(world.Commands.Revision == 1,
+                "replay does not advance the revision");
+
+            BaseSiteState site = world.Sites[def.SiteId];
+            Assert(site.Type == SiteType.MainHQ && site.OwnerPolityId == def.PolityId,
+                "adapter HQ is a physical core site owned by the numeric polity");
+            Assert(site.Tile.X == def.TileX && site.Tile.Y == def.TileY,
+                "adapter HQ carries a real tile coordinate");
+            Assert(site.PrefabId == envelope.PrefabId,
+                "adapter HQ uses the supplied on-map prefab");
             world.AssertAllInvariants();
         }
 
