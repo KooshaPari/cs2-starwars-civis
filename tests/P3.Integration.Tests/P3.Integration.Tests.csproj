@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <NuGetAudit>false</NuGetAudit>
+    <IsTestProject>true</IsTestProject>
+    <AssemblyName>Cs2StarWarsCivis.Headless.P3.Integration</AssemblyName>
+    <RootNamespace>Cs2StarWarsCivis.Headless.P3.Integration</RootNamespace>
+    <EnableUnityILPP>false</EnableUnityILPP>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/adapters/Cs2StarWarsCivis.Adapters/Cs2StarWarsCivis.Adapters.csproj" />
+    <ProjectReference Include="/Users/kooshapari/.gemini/antigravity-cli/scratch/war-skylines-ii-civis/War-Skylines-II/src/Wsii.Civis.Core/Wsii.Civis.Core.csproj" />
+  </ItemGroup>
+</Project>

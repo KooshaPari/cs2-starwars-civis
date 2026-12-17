@@ -27,6 +27,7 @@ until P4 kickoff** and must not be retroactively applied to MVP acceptance.
 | P3.1 adapter (headless) | PASS: 89 contract checks in tests/P31.Tests; live coexistence gate BLOCKED/NOT_RUN (no behavior-bearing net48 build; see `docs/P3.1-LIVE-GATE-ATTEMPT.md`) | P3.1 |
 | P3.2 logistics adapter layer | PASS: 30 deterministic checks in tests/P32.Layer.Tests; repo-owned LogisticsAdapter over pinned core, no live evidence | P3.2 |
 | P3.3 missions/IADS adapter layer | PASS: 42 deterministic checks in tests/P33.Layer.Tests; repo-owned MissionAdapter over pinned core, no live evidence | P3.3 |
+| P3 cross-layer integration | PASS: 18 deterministic checks in tests/P3.Integration.Tests; all three adapters in one world via pinned core, naming profile presentation-only, no live evidence | P3.1-P3.3 |
 
 No gate is marked PASS without a checker that actually ran. A feature with only
 headless gates is reported as "headless-verified only", never "working in game".

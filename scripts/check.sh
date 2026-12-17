@@ -34,6 +34,9 @@ cd "$ROOT" || exit 2
 # P33L is a required gate for the thin P3.3 missions/IADS adapter layer tests
 # (tests/P33.Layer.Tests); it exercises the repo-owned adapter over the pinned
 # core. It does not claim live gameplay evidence.
+# P3INT is a required gate for the cross-layer P3.1+P3.2+P3.3 integration
+# fixture (tests/P3.Integration.Tests); it exercises all three adapters in one
+# world over the pinned core. It does not claim live gameplay evidence.
 G1_VERDICT="NOT_RUN"; G1_DETAIL="manifest/schema gate not executed"
 G2_VERDICT="NOT_RUN"; G2_DETAIL="license gate not executed"
 G3_VERDICT="NOT_RUN"; G3_DETAIL="core build not executed"
@@ -55,9 +58,10 @@ P32_VERDICT="NOT_RUN"; P32_DETAIL="P3 convoy custody/escrow/FIFO gate not execut
 P33_VERDICT="NOT_RUN"; P33_DETAIL="P3.3 missions/IADS gate not executed"
 P32L_VERDICT="NOT_RUN"; P32L_DETAIL="P3.2 logistics adapter layer gate not executed"
 P33L_VERDICT="NOT_RUN"; P33L_DETAIL="P3.3 missions/IADS adapter layer gate not executed"
+P3INT_VERDICT="NOT_RUN"; P3INT_DETAIL="P3 cross-layer integration gate not executed"
 
 # Required gates must be PASS. Deferred gates must stay NOT_RUN (never PASS).
-REQUIRED_GATES="G1 G2 G3 G4 G5 G6 G7 G9 DI P1C P1M P31 P32 P33 P32L P33L"
+REQUIRED_GATES="G1 G2 G3 G4 G5 G6 G7 G9 DI P1C P1M P31 P32 P33 P32L P33L P3INT"
 DEFERRED_GATES="G7SPACE G8 G10 G11 G12"
 GATES="$REQUIRED_GATES $DEFERRED_GATES"
 
@@ -165,6 +169,18 @@ run_p33l_layer_gate() {
     P33L_VERDICT="PASS"; P33L_DETAIL="P3.3 missions/IADS adapter layer fixtures green (see artifacts/check-p33l.log)"
   else
     P33L_VERDICT="FAIL"; P33L_DETAIL="P3.3 missions/IADS adapter layer build/test failed or project missing (see artifacts/check-p33l.log)"
+  fi
+}
+
+run_p3int_gate() {
+  local log="$ROOT/artifacts/check-p3int.log"
+  mkdir -p "$ROOT/artifacts" || exit 2
+  if [ -f tests/P3.Integration.Tests/P3.Integration.Tests.csproj ] \
+     && dotnet build tests/P3.Integration.Tests/P3.Integration.Tests.csproj -c Release -f net8.0 >"$log" 2>&1 \
+     && dotnet test tests/P3.Integration.Tests/P3.Integration.Tests.csproj -c Release -f net8.0 --no-build >>"$log" 2>&1; then
+    P3INT_VERDICT="PASS"; P3INT_DETAIL="P3 cross-layer integration fixtures green (see artifacts/check-p3int.log)"
+  else
+    P3INT_VERDICT="FAIL"; P3INT_DETAIL="P3 cross-layer integration build/test failed or project missing (see artifacts/check-p3int.log)"
   fi
 }
 
@@ -330,6 +346,7 @@ run_p32_contract_gate
 run_p33_contract_gate
 run_p32l_layer_gate
 run_p33l_layer_gate
+run_p3int_gate
 run_g2_license_gate
 run_g3_core_tests
 run_g4_g5_from_test_log
