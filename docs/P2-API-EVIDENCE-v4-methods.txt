@@ -1,0 +1,1021 @@
+SOURCE=managed assemblies Game.* / Colossal.* METADATA_ONLY=true IL_BODIES=false GAME_CONTENT=false DECOMPILE=false GAME_LAUNCH=false
+MANAGED=C:\Program Files (x86)\Steam\steamapps\common\Cities Skylines II\Cities2_Data\Managed
+NEEDLES=Airport,AirportSystem,AirportBuilding,Airbase,RegisterZone,ZoneRegistration,ZonePrefab,ZoneSystem,EntityPrefab,IPrefabInitializer,ServiceBinding,AddPrefab,NetworkSystem,PathfindSystem,TransportNetwork,Skylane,Flight,Sortie
+SCANNER_SOURCE=~/CodeProjects/temp/swmod-p2/Program.v4.cs
+SCANNER_SOURCE_SHA256=dda2f3116951e6494fac7390e2ae0fb5d272ef8671405d28ee7a1ef728bcd5f8
+RAW_OUTPUT=~/CodeProjects/temp/swmod-p2/P2-API-EVIDENCE-v4-methods.raw.txt
+RAW_OUTPUT_SHA256=92cd582159028fe54049fe506c28c06a88f6cabff7de50b3e95a68060ce52503
+EVIDENCE_FILE_SHA256_SCOPE=all bytes of this file up to but not including the final line beginning EVIDENCE_FILE_SHA256= ; exact range b[:b.rfind(b'EVIDENCE_FILE_SHA256=')]
+EVIDENCE_FILE_SHA256_VERIFY=python3 -c "import hashlib,pathlib; p=pathlib.Path('docs/P2-API-EVIDENCE-v4-methods.txt'); b=p.read_bytes(); b=b[:b.rfind(b'EVIDENCE_FILE_SHA256=')]; print(hashlib.sha256(b).hexdigest())"
+SCAN_ENV=desk-win native Windows; dotnet 11.0.100-preview.2.26159.112; PEReader/MetadataReader only
+SIGNATURE=decoded ECMA-335 element types from signature BLOBs; rawSig=<hex> is raw signature BLOB bytes; SIG_ERROR means decode failed and rawSig is authoritative
+LINE_REF_NOTE=audit path:line values are 1-based lines into THIS evidence file (raw line N + 13 header lines)
+--- BEGIN VERBATIM SCAN OUTPUT ---
+SOURCE=managed assemblies Game.* / Colossal.* METADATA_ONLY=true IL_BODIES=false GAME_CONTENT=false DECOMPILE=false GAME_LAUNCH=false
+MANAGED=C:\Program Files (x86)\Steam\steamapps\common\Cities Skylines II\Cities2_Data\Managed
+ASSEMBLIES_SCANNED=23
+SCAN Colossal.ATL.dll
+SCAN Colossal.AssetPipeline.Native.dll
+SCAN Colossal.AssetPipeline.dll
+SCAN Colossal.Collections.dll
+SCAN Colossal.Core.TestScenarios.dll
+SCAN Colossal.Core.dll
+SCAN Colossal.IO.AssetDatabase.dll
+SCAN Colossal.IO.dll
+SCAN Colossal.Localization.dll
+SCAN Colossal.Logging.dll
+SCAN Colossal.Mathematics.dll
+SCAN Colossal.Mono.Cecil.dll
+SCAN Colossal.OdinSerializer.dll
+SCAN Colossal.PSI.Common.dll
+SCAN Colossal.PSI.Discord.dll
+SCAN Colossal.PSI.PdxSdk.dll
+SCAN Colossal.PSI.Steamworks.dll
+SCAN Colossal.TestFramework.dll
+SCAN Colossal.UI.Binding.dll
+SCAN Colossal.UI.dll
+SCAN Game.ArtPipeline.dll
+SCAN Game.TestScenarios.dll
+SCAN Game.dll
+NEEDLES=Airport,AirportSystem,AirportBuilding,Airbase,RegisterZone,ZoneRegistration,ZonePrefab,ZoneSystem,EntityPrefab,IPrefabInitializer,ServiceBinding,AddPrefab,NetworkSystem,PathfindSystem,TransportNetwork,Skylane,Flight,Sortie
+VERB_NEEDLES=Register,Add,Create,Bind,Spawn,Initialize
+CONTEXT_NEEDLES=Zone,Airport,Prefab,Service,Sortie,Network,Pathfind
+SIGNATURE=decoded ECMA-335 element types; raw element-type bytes decoded from signature BLOBs only
+==== ASSEMBLY Colossal.ATL.dll ====
+TYPE_COUNT=175
+==== ASSEMBLY Colossal.AssetPipeline.Native.dll ====
+TYPE_COUNT=27
+==== ASSEMBLY Colossal.AssetPipeline.dll ====
+TYPE_COUNT=313
+  METHOD Prefab::AddComponent instance Component(string) attrs=Public, HideBySig assembly=Colossal.AssetPipeline.dll rawSig=20011284980E
+==== ASSEMBLY Colossal.Collections.dll ====
+TYPE_COUNT=80
+==== ASSEMBLY Colossal.Core.TestScenarios.dll ====
+TYPE_COUNT=45
+==== ASSEMBLY Colossal.Core.dll ====
+TYPE_COUNT=542
+==== ASSEMBLY Colossal.IO.AssetDatabase.dll ====
+TYPE_COUNT=339
+  METHOD Colossal.IO.AssetDatabase.PrefabAssetExtensions::AddAsset static Colossal.IO.AssetDatabase.PrefabAsset(Colossal.IO.AssetDatabase.ILocalAssetDatabase, Colossal.IO.AssetDatabase.AssetDataPath, UnityEngine.ScriptableObject) attrs=Public, Static, HideBySig assembly=Colossal.IO.AssetDatabase.dll rawSig=000312815412839C124C1283A5
+  METHOD Colossal.IO.AssetDatabase.PrefabAsset::PostCreate instance void() attrs=Public, Virtual, HideBySig assembly=Colossal.IO.AssetDatabase.dll rawSig=200001
+  METHOD Colossal.IO.AssetDatabase.PrefabAsset::LoadUninitialized instance UnityEngine.ScriptableObject() attrs=Private, HideBySig assembly=Colossal.IO.AssetDatabase.dll rawSig=20001283A5
+  METHOD Colossal.IO.AssetDatabase.PrefabAsset::SetUninitializedInstance instance void(UnityEngine.ScriptableObject) attrs=Private, HideBySig assembly=Colossal.IO.AssetDatabase.dll rawSig=2001011283A5
+  METHOD PrefabFormatter`1::GetUninitializedObject instance !0(Colossal.OdinSerializer.IDataReader) attrs=Family, Virtual, HideBySig assembly=Colossal.IO.AssetDatabase.dll rawSig=200113001283ED
+==== ASSEMBLY Colossal.IO.dll ====
+TYPE_COUNT=78
+==== ASSEMBLY Colossal.Localization.dll ====
+TYPE_COUNT=37
+==== ASSEMBLY Colossal.Logging.dll ====
+TYPE_COUNT=28
+==== ASSEMBLY Colossal.Mathematics.dll ====
+TYPE_COUNT=34
+==== ASSEMBLY Colossal.Mono.Cecil.dll ====
+TYPE_COUNT=654
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.MonoSymbolFile::AddSource instance int(Colossal.Mono.CompilerServices.SymbolWriter.SourceFileEntry) attrs=Public, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=2001081283C0
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.MonoSymbolFile::AddCompileUnit instance int(Colossal.Mono.CompilerServices.SymbolWriter.CompileUnitEntry) attrs=Public, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=2001081283BC
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.MonoSymbolFile::AddMethod instance void(Colossal.Mono.CompilerServices.SymbolWriter.MethodEntry) attrs=Public, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=2001011283C8
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.MonoSymbolFile::CreateSymbolFile instance void(System.Guid, System.IO.FileStream) attrs=Public, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=20020111651280B1
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.AnonymousScopeEntry::AddCapturedVariable instance void(string, string, CapturedKind) attrs=Assembly, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=2003010E0E118954
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.AnonymousScopeEntry::AddCapturedScope instance void(int, string) attrs=Assembly, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=200201080E
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.CompileUnitEntry::AddFile instance void(Colossal.Mono.CompilerServices.SymbolWriter.SourceFileEntry) attrs=Public, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=2001011283C0
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.CompileUnitEntry::ReadData instance void() attrs=Private, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=200001
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.SourceMethodBuilder::AddLocal instance void(int, string) attrs=Public, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=200201080E
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.SourceMethodBuilder::AddScopeVariable instance void(int, int) attrs=Public, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=2002010808
+  METHOD Colossal.Mono.CompilerServices.SymbolWriter.SymbolWriterImpl::Initialize instance void(nint, string, bool) attrs=Public, Final, Virtual, HideBySig, VtableLayoutMask assembly=Colossal.Mono.Cecil.dll rawSig=200301180E02
+  METHOD Colossal.Mono.Cecil.CryptoService::CreateStrongName static byte[](Colossal.Mono.Cecil.WriterParameters, byte[]) attrs=Private, Static, HideBySig assembly=Colossal.Mono.Cecil.dll rawSig=00021D051286301D05
+==== ASSEMBLY Colossal.OdinSerializer.dll ====
+TYPE_COUNT=316
+==== ASSEMBLY Colossal.PSI.Common.dll ====
+TYPE_COUNT=147
+  METHOD Colossal.PSI.Common.IPlatformServiceIntegration::add_onStatusChanged instance void(Colossal.PSI.Common.OnStatusChangedEventHandler) attrs=Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName assembly=Colossal.PSI.Common.dll rawSig=2001011280B8
+  METHOD Colossal.PSI.Common.IPlatformServiceIntegration::get_isInitialized instance bool() attrs=Public, Virtual, HideBySig, VtableLayoutMask, Abstract, SpecialName assembly=Colossal.PSI.Common.dll rawSig=200002
+  METHOD Colossal.PSI.Common.IPlatformServiceIntegration::Initialize SIG_ERROR BadImageFormatException attrs=Public, Virtual, HideBySig, VtableLayoutMask, Abstract assembly=Colossal.PSI.Common.dll rawSig=2001151280A1010211809D
+==== ASSEMBLY Colossal.PSI.Discord.dll ====
+TYPE_COUNT=13
+==== ASSEMBLY Colossal.PSI.PdxSdk.dll ====
+TYPE_COUNT=102
+==== ASSEMBLY Colossal.PSI.Steamworks.dll ====
+TYPE_COUNT=28
+==== ASSEMBLY Colossal.TestFramework.dll ====
+TYPE_COUNT=45
+==== ASSEMBLY Colossal.UI.Binding.dll ====
+TYPE_COUNT=87
+==== ASSEMBLY Colossal.UI.dll ====
+TYPE_COUNT=92
+==== ASSEMBLY Game.ArtPipeline.dll ====
+TYPE_COUNT=99
+==== ASSEMBLY Game.TestScenarios.dll ====
+TYPE_COUNT=188
+TYPE <TestInternationalAirport01>d__24 attrs=NestedPrivate, Sealed, BeforeFieldInit assembly=Game.TestScenarios.dll
+  METHOD <TestInternationalAirport01>d__24::MoveNext instance void() attrs=Private, Final, Virtual, HideBySig, VtableLayoutMask assembly=Game.TestScenarios.dll rawSig=200001
+  METHOD <TestInternationalAirport01>d__24::SetStateMachine instance void(System.Runtime.CompilerServices.IAsyncStateMachine) attrs=Private, Final, Virtual, HideBySig, VtableLayoutMask assembly=Game.TestScenarios.dll rawSig=2001011280DD
+==== ASSEMBLY Game.dll ====
+TYPE_COUNT=9549
+  METHOD Game.Zones.BlockSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.BlockSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.CellCheckSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.CellCheckSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.LoadSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.BlockReferencesSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.BlockReferencesSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.SearchSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.SearchSystem::AddSearchTreeReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Zones.SearchSystem::AddSearchTreeWriter instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Zones.SearchSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.UpdateCollectSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.UpdateCollectSystem::AddBoundsReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Zones.UpdateCollectSystem::AddBoundsWriter instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Zones.UpdateCollectSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Zones.ZoneUtils::GetRoadDirection static Game.Zones.CellFlags(Game.Zones.Block, Game.Zones.Block) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=00021181D81181C41181C4
+  METHOD Game.Zones.ZoneUtils::GetRoadDirection static Game.Zones.CellFlags(Game.Zones.Block, Game.Zones.Block, Game.Zones.CellFlags) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=00031181D81181C41181C41181D8
+  METHOD Game.Tools.ApplyPrefabsSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Tools.ApplyPrefabsSystem::CreateRequirementMap instance Game.Prefabs.NetPieceRequirements[]() attrs=Private, HideBySig assembly=Game.dll rawSig=20001D11C0008068
+  METHOD Game.Tools.ApplyPrefabsSystem::CreateRequirementArray instance Game.Prefabs.NetPieceRequirements[](Game.Prefabs.NetPieceRequirements[], Game.Prefabs.CompositionFlags) attrs=Private, HideBySig assembly=Game.dll rawSig=20021D11C00080681D11C000806811C0008054
+  METHOD Game.Tools.ApplyPrefabsSystem::AddComponent static !!0(Game.Prefabs.PrefabBase)<1> attrs=Public, Static, HideBySig assembly=Game.dll rawSig=1001011E0012C0007C10
+  METHOD Game.Tools.ApplyZonesSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Tools.ApplyZonesSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Tools.GenerateZonesSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Tools.GenerateZonesSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Tools.ZoneToolSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Tools.ZoneToolSystem::InitializeRaycast instance void() attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Tools.ZoneToolSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.BeginPrefabSerializationSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.BeginPrefabSerializationSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.ServiceCoverageSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.ServiceCoverageSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.EndPrefabSerializationSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.EndPrefabSerializationSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.CheckPrefabReferencesSystem::AddPrefabReferencesUser instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Serialization.PrimaryPrefabReferencesSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.PrimaryPrefabReferencesSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.SecondaryPrefabReferencesSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.SecondaryPrefabReferencesSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.ResolvePrefabsSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.ResolvePrefabsSystem::AddOrRemoveComponent instance void(ComponentModification, Game.Prefabs.PrefabComponents, Unity.Entities.ComponentType) attrs=Private, HideBySig assembly=Game.dll rawSig=20030111925411C0007C34118399
+  METHOD Game.Serialization.ResolvePrefabsSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.DataMigration.BicyclePathfindFixSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Serialization.DataMigration.BicyclePathfindFixSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Reflection.PrefabEntityListWrapper`1::Add instance void(!0) attrs=Public, Final, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=2001011300
+  METHOD Game.Reflection.PrefabEntityListWrapper`1::Add instance int(object) attrs=Public, Final, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=2001081C
+  METHOD PrefabFactory::CreatePrefab instance !!0(string, string, int)<1> attrs=Public, Final, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=3001031E000E0E08
+  METHOD PrefabFactory::LoadOrCreateAsset instance !!0(string, string)<1> attrs=Private, HideBySig assembly=Game.dll rawSig=3001021E000E0E
+  METHOD Game.UI.Editor.PrefabToolPanelSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.UI.Editor.PrefabToolPanelSystem::OnCreatePrefabSelected instance void() attrs=Private, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.UI.Editor.PrefabToolPanelSystem::OnCreatePrefab instance void(System.Type) attrs=Private, HideBySig assembly=Game.dll rawSig=20010112820D
+  METHOD Game.UI.Editor.PrefabToolPanelSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.UI.Editor.PrefabToolPanelSystem::<OnCreate>b__14_0 instance void(Colossal.PSI.Common.IPlatformServiceIntegration) attrs=Private, HideBySig assembly=Game.dll rawSig=2001011284ED
+  METHOD Game.UI.InGame.ServiceBudgetUISystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.UI.InGame.ServiceBudgetUISystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.UI.InGame.PrefabUISystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.UI.InGame.PrefabUISystem::BindManualUITags SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=2000151281D5020E0E
+  METHOD Game.UI.InGame.PrefabUISystem::BindThemes instance void(Colossal.UI.Binding.IJsonWriter) attrs=Private, HideBySig assembly=Game.dll rawSig=200101128641
+  METHOD Game.UI.InGame.PrefabUISystem::BindPrefabDetails instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Private, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindPrefabDetails instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, bool, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=2004011286411182E10202
+  METHOD Game.UI.InGame.PrefabUISystem::get_effectBinders SIG_ERROR BadImageFormatException attrs=Public, HideBySig, SpecialName assembly=Game.dll rawSig=2000151281790112A868
+  METHOD Game.UI.InGame.PrefabUISystem::set_effectBinders SIG_ERROR BadImageFormatException attrs=Private, HideBySig, SpecialName assembly=Game.dll rawSig=200101151281790112A868
+  METHOD Game.UI.InGame.PrefabUISystem::BuildDefaultEffectBinders SIG_ERROR BadImageFormatException attrs=Private, Static, HideBySig assembly=Game.dll rawSig=0000151281790112A868
+  METHOD Game.UI.InGame.PrefabUISystem::BindEffects instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=2003011286411182E102
+  METHOD Game.UI.InGame.PrefabUISystem::get_constructionCostBinders SIG_ERROR BadImageFormatException attrs=Public, HideBySig, SpecialName assembly=Game.dll rawSig=2000151281790112A88C
+  METHOD Game.UI.InGame.PrefabUISystem::set_constructionCostBinders SIG_ERROR BadImageFormatException attrs=Private, HideBySig, SpecialName assembly=Game.dll rawSig=200101151281790112A88C
+  METHOD Game.UI.InGame.PrefabUISystem::get_propertyBinders SIG_ERROR BadImageFormatException attrs=Public, HideBySig, SpecialName assembly=Game.dll rawSig=2000151281790112A88C
+  METHOD Game.UI.InGame.PrefabUISystem::set_propertyBinders SIG_ERROR BadImageFormatException attrs=Private, HideBySig, SpecialName assembly=Game.dll rawSig=200101151281790112A88C
+  METHOD Game.UI.InGame.PrefabUISystem::BuildDefaultConstructionCostBinders SIG_ERROR BadImageFormatException attrs=Private, Static, HideBySig assembly=Game.dll rawSig=0000151281790112A88C
+  METHOD Game.UI.InGame.PrefabUISystem::BindConstructionCost instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BuildDefaultPropertyBinders SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=2000151281790112A88C
+  METHOD Game.UI.InGame.PrefabUISystem::BindProperties instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindPrefabRequirements instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindUIGroupRequirements instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Private, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindRequirements instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Private, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindRequirements SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=20060112864111C0007C381182E11182E1151183D9021182E111C0007C38151183D9021182E111C0007C38
+  METHOD Game.UI.InGame.PrefabUISystem::BindMilestoneRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Private, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindLeisureTypeRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Private, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindDevTreeNodeRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Private, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindUnlockRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Private, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindTutorialRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity) attrs=Private, HideBySig assembly=Game.dll rawSig=2002011286411182E1
+  METHOD Game.UI.InGame.PrefabUISystem::BindObjectBuiltRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, Game.Prefabs.StrictObjectBuiltRequirementPrefab) attrs=Private, HideBySig assembly=Game.dll rawSig=2003011286411182E112C0008CB0
+  METHOD Game.UI.InGame.PrefabUISystem::BindZoneBuiltRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, Game.Prefabs.ZoneBuiltRequirementPrefab) attrs=Private, HideBySig assembly=Game.dll rawSig=2003011286411182E112C0008D08
+  METHOD Game.UI.InGame.PrefabUISystem::BindCitizenRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, Game.Prefabs.CitizenRequirementPrefab) attrs=Private, HideBySig assembly=Game.dll rawSig=2003011286411182E112C0008C58
+  METHOD Game.UI.InGame.PrefabUISystem::BindProcessingRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, Game.Prefabs.ProcessingRequirementPrefab) attrs=Private, HideBySig assembly=Game.dll rawSig=2003011286411182E112C0008C9C
+  METHOD Game.UI.InGame.PrefabUISystem::BindTransportRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, Game.Prefabs.TransportRequirementPrefab) attrs=Private, HideBySig assembly=Game.dll rawSig=2003011286411182E112C0008CC4
+  METHOD Game.UI.InGame.PrefabUISystem::BindOnBuildRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, Game.Prefabs.ObjectBuiltRequirementPrefab) attrs=Private, HideBySig assembly=Game.dll rawSig=2003011286411182E112C0008C70
+  METHOD Game.UI.InGame.PrefabUISystem::BindPrefabUnlockedRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, Game.Prefabs.PrefabUnlockedRequirementPrefab) attrs=Private, HideBySig assembly=Game.dll rawSig=2003011286411182E112C0008C84
+  METHOD Game.UI.InGame.PrefabUISystem::BindUnknownUnlockRequirement instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, Game.Prefabs.UnlockRequirementPrefab) attrs=Private, HideBySig assembly=Game.dll rawSig=2003011286411182E112C0008CF4
+  METHOD Game.UI.InGame.PrefabUISystem::BindUnlockRequirementProperties instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.Entity, Game.Prefabs.UnlockRequirementPrefab) attrs=Private, HideBySig assembly=Game.dll rawSig=2003011286411182E112C0008CF4
+  METHOD IPrefabEffectBinder::Bind instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.EntityManager, Unity.Entities.Entity, bool) attrs=Public, Virtual, HideBySig, VtableLayoutMask, Abstract assembly=Game.dll rawSig=2004011286411182E91182E102
+  METHOD IPrefabPropertyBinder::Bind instance void(Colossal.UI.Binding.IJsonWriter, Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig, VtableLayoutMask, Abstract assembly=Game.dll rawSig=2003011286411182E91182E1
+  METHOD Game.UI.InGame.LocalServicesSection::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.LaneDataSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.LaneDataSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.LaneDataUnknownEscalateSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.LaneDataUnknownEscalateSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.NativePathfindData::get_IsCreated instance bool() attrs=Public, HideBySig, SpecialName assembly=Game.dll rawSig=200002
+  METHOD Game.Pathfind.NativePathfindData::CreateEdge instance Game.Pathfind.EdgeID(Game.Pathfind.PathNode, Game.Pathfind.PathNode, Game.Pathfind.PathNode, Game.Pathfind.PathSpecification, Game.Pathfind.LocationSpecification) attrs=Public, HideBySig assembly=Game.dll rawSig=200511B0C811B0C011B0C011B0C011B18811B184
+  METHOD Game.Pathfind.NativePathfindData::AddEdge instance void(Unity.Entities.Entity, Game.Pathfind.EdgeID) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011182E111B0C8
+  METHOD Game.Pathfind.NativePathfindData::AddSecondaryEdge instance void(Unity.Entities.Entity, Game.Pathfind.EdgeID) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011182E111B0C8
+  METHOD Game.Pathfind.ParkingLaneDataSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.ParkingLaneDataSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD PathfindExecutor::Initialize instance void(Game.Pathfind.NativePathfindData, Unity.Collections.Allocator, Unity.Mathematics.Random, Game.Pathfind.PathfindParameters, Game.Pathfind.PathfindHeuristicData, float, float) attrs=Public, HideBySig assembly=Game.dll rawSig=20070111B0AC1181CD1184A511B16811B1B40C0C
+  METHOD PathfindExecutor::AddTargets SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=20030115118AA10111B16015118AA10111B1601011B178
+  METHOD PathfindExecutor::AddEndTargets SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=20020115118AA10111B1600C
+  METHOD PathfindExecutor::AddStartTargets SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=20020115118AA10111B1600C
+  METHOD PathfindExecutor::AddConnections instance void(int, Game.Pathfind.EdgeID, ref Game.Pathfind.Edge, Game.Pathfind.EdgeFlags, Game.Pathfind.RuleFlags, float, float, Unity.Mathematics.bool3, bool, bool, bool) attrs=Private, HideBySig assembly=Game.dll rawSig=200B010811B0C81011B0C411B0F011B0F40C0C118429020202
+  METHOD PathfindExecutor::GetOrAddNodeIndex instance bool(FullNode, ref int) attrs=Private, HideBySig assembly=Game.dll rawSig=20020211B1BC1008
+  METHOD PathfindExecutor::AddHeapData instance void(int, Game.Pathfind.EdgeID, ref Game.Pathfind.Edge, Game.Pathfind.EdgeFlags, Game.Pathfind.RuleFlags, float, float, FullNode, Unity.Mathematics.float2, PathfindItemFlags) attrs=Private, HideBySig assembly=Game.dll rawSig=200A010811B0C81011B0C411B0F011B0F40C0C11B1BC11810911B1C0
+  METHOD PathfindExecutor::AddHeapData instance void(int, Game.Pathfind.EdgeID, Game.Pathfind.EdgeID, ref Game.Pathfind.Edge, Game.Pathfind.EdgeFlags, Game.Pathfind.RuleFlags, float, float, FullNode, Unity.Mathematics.float2, PathfindItemFlags) attrs=Private, HideBySig assembly=Game.dll rawSig=200B010811B0C811B0C81011B0C411B0F011B0F40C0C11B1BC11810911B1C0
+  METHOD PathfindExecutor::CreatePath SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=200801081015118AA10111B154100C100C1008101182E1101182E11011B0F8
+  METHOD Game.Pathfind.PathfindQueueSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.PathfindQueueSystem::AddDataReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Pathfind.PathfindQueueSystem::GetCreateActions SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=20001512B1E80111B104
+  METHOD Game.Pathfind.PathfindResultSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.PathfindResultSystem::AddQueryStats instance void(object, QueryType, Game.Pathfind.SetupTargetType, Game.Pathfind.SetupTargetType, int, int) attrs=Private, HideBySig assembly=Game.dll rawSig=2006011C11B20811B19C11B19C0808
+  METHOD Game.Pathfind.PathfindResultSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.LanePoliciesSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.LanePoliciesSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.LanesModifiedSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.LanesModifiedSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.PathOwnerTargetMovedSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.PathOwnerTargetMovedSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.RoutesModifiedSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.RoutesModifiedSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddTarget instance void(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, float, float, Game.Pathfind.EdgeFlags) attrs=Public, HideBySig assembly=Game.dll rawSig=200601101184A51182E11182E10C0C11B0F0
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddSpawnLocationTarget instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, float, bool, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=200508101184A51182E10C0202
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddParkingLane instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, float, Game.Pathfind.EdgeFlags, bool, bool, ref bool) attrs=Private, HideBySig assembly=Game.dll rawSig=200808101184A51182E11182E10C11B0F002021002
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddSpawnLocation instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, float, Game.Pathfind.EdgeFlags, bool, bool) attrs=Private, HideBySig assembly=Game.dll rawSig=200708101184A51182E11182E10C11B0F00202
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddSpawnLocation instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, float, Game.Pathfind.EdgeFlags, bool, bool, bool, bool, ref bool) attrs=Private, HideBySig assembly=Game.dll rawSig=200A08101184A51182E11182E10C11B0F0020202021002
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::TryGetSpawnLocationData instance bool(Unity.Entities.Entity, ref Game.Prefabs.SpawnLocationData) attrs=Private, HideBySig assembly=Game.dll rawSig=2002021182E11011C0008388
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddSubLaneTargets instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, float, bool, bool, Game.Pathfind.EdgeFlags) attrs=Private, HideBySig assembly=Game.dll rawSig=200708101184A51182E11182E10C020211B0F0
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddAreaTargets SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=200808101184A51182E11182E11182E1151183D10111C00074F00C0211B0F0
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddLaneTarget instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, Unity.Entities.Entity, float, float, Game.Pathfind.EdgeFlags, bool) attrs=Private, HideBySig assembly=Game.dll rawSig=200808101184A51182E11182E11182E10C0C11B0F002
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddTrainTargets instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, float, Game.Pathfind.EdgeFlags) attrs=Private, HideBySig assembly=Game.dll rawSig=200508101184A51182E11182E10C11B0F0
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddTrainTarget instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, float, Game.Pathfind.EdgeFlags, Unity.Entities.Entity, Unity.Entities.Entity, float, bool) attrs=Private, HideBySig assembly=Game.dll rawSig=200808101184A51182E10C11B0F01182E11182E10C02
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddLaneConnectionTargets instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, float, Game.Pathfind.EdgeFlags, Game.Net.LaneConnection, Unity.Mathematics.float3, float, bool, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=200908101184A51182E10C11B0F011B5B41181490C0202
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddEdgeTargets instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, float, Game.Pathfind.EdgeFlags, Unity.Entities.Entity, Unity.Mathematics.float3, float, bool, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=200908101184A51182E10C11B0F01182E11181490C0202
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddPedestrianLaneTargets instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, float, float, float, Game.Pathfind.EdgeFlags, bool) attrs=Private, HideBySig assembly=Game.dll rawSig=200808101184A51182E11182E10C0C0C11B0F002
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddParkingLaneTargets instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, float, float, Game.Pathfind.EdgeFlags, bool) attrs=Private, HideBySig assembly=Game.dll rawSig=200708101184A51182E11182E10C0C11B0F002
+  METHOD Game.Pathfind.PathfindTargetSeeker`1::AddCarLaneTargets instance int(ref Unity.Mathematics.Random, Unity.Entities.Entity, Unity.Entities.Entity, Unity.Mathematics.float3, float, float, float, Game.Pathfind.EdgeFlags, bool, bool, bool) attrs=Private, HideBySig assembly=Game.dll rawSig=200B08101184A51182E11182E11181490C0C0C11B0F0020202
+  METHOD Game.Pathfind.PathUtils::InitializeSpawnPath SIG_ERROR BadImageFormatException attrs=Public, Static, HideBySig assembly=Game.dll rawSig=000D01151183D10111B0D0151181BD0111B0D01182E11011B0D80C10151183B10111B44010151183B10111B4F010151183B10111B4FC10151183B10111C000511810151183B10111B43C10151183B10111C0004DD810151183B50111B4D810151183B50111B4EC
+  METHOD Game.Pathfind.PathUtils::TryAddCosts static void(ref Game.Pathfind.PathfindCosts, Game.Pathfind.PathfindCosts) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=0002011011B19011B190
+  METHOD Game.Pathfind.PathUtils::TryAddCosts static void(ref Game.Pathfind.PathfindCosts, Game.Pathfind.PathfindCosts, float) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=0003011011B19011B1900C
+  METHOD Game.Pathfind.PathUtils::TryAddCosts static void(ref Game.Pathfind.PathfindCosts, Game.Pathfind.PathfindCosts, Colossal.Mathematics.Bezier4x3) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=0003011011B19011B190118241
+  METHOD Game.Pathfind.PathUtils::TryAddCosts static void(ref Game.Pathfind.PathfindCosts, Game.Pathfind.PathfindCosts, bool) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=0003011011B19011B19002
+  METHOD Game.Pathfind.PathUtils::TryAddCosts static void(ref Game.Pathfind.PathfindCosts, Game.Pathfind.PathfindCosts, float, bool) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=0004011011B19011B1900C02
+  METHOD Game.Pathfind.PathUtils::GetSpawnLocationSpecification static Game.Pathfind.PathSpecification(Game.Prefabs.PathfindPedestrianData, float, Unity.Entities.Entity, bool, bool, bool, bool, bool) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=000811B18811C00084FC0C1182E10202020202
+  METHOD Game.Pathfind.PathUtils::GetSpawnLocationSpecification static Game.Pathfind.PathSpecification(Game.Prefabs.RouteConnectionType, Game.Net.RoadTypes, Game.Prefabs.PathfindCarData, Game.Net.CarLane, float, int, Unity.Entities.Entity, bool, bool, bool, bool, bool) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=000C11B18811C000878411B5F011C000850011B5280C081182E10202020202
+  METHOD Game.Pathfind.PathUtils::GetSpawnLocationSpecification static Game.Pathfind.PathSpecification(Game.Prefabs.PathfindTrackData, Unity.Entities.Entity) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=000211B18811C00085041182E1
+  METHOD Game.Pathfind.PathUtils::GetSpawnLocationSpecification static Game.Pathfind.PathSpecification(Game.Prefabs.RouteConnectionType, Game.Prefabs.PathfindConnectionData, Game.Net.RoadTypes, float, Unity.Entities.Entity, bool, bool, bool, bool, bool, bool, bool) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=000C11B18811C000878411C000850C11B5F00C1182E102020202020202
+  METHOD Game.Pathfind.RouteDataSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.RouteDataSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Pathfind.UnsafePathfindData::CreateEdge instance Game.Pathfind.EdgeID(Game.Pathfind.PathNode, Game.Pathfind.PathNode, Game.Pathfind.PathNode, Game.Pathfind.PathSpecification, Game.Pathfind.LocationSpecification) attrs=Public, HideBySig assembly=Game.dll rawSig=200511B0C811B0C011B0C011B0C011B18811B184
+  METHOD Game.Pathfind.UnsafePathfindData::AddEdge instance void(Unity.Entities.Entity, Game.Pathfind.EdgeID) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011182E111B0C8
+  METHOD Game.Pathfind.UnsafePathfindData::AddSecondaryEdge instance void(Unity.Entities.Entity, Game.Pathfind.EdgeID) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011182E111B0C8
+  METHOD Game.Pathfind.UnsafePathfindData::AddConnection instance Game.Pathfind.NodeID(Game.Pathfind.PathNode, Game.Pathfind.EdgeID, int) attrs=Private, HideBySig assembly=Game.dll rawSig=200311B0CC11B0C011B0C808
+  METHOD Game.Pathfind.UnsafePathfindData::AddReversedConnection instance Game.Pathfind.NodeID(Game.Pathfind.PathNode, Game.Pathfind.EdgeID, int) attrs=Private, HideBySig assembly=Game.dll rawSig=200311B0CC11B0C011B0C808
+  METHOD Game.Pathfind.UnsafePathfindData::CreateConnections instance Game.Pathfind.NodeID(int) attrs=Private, HideBySig assembly=Game.dll rawSig=200111B0CC08
+  METHOD Game.Rendering.ZoneMeshHelpers::CreateMesh static UnityEngine.Mesh(Unity.Mathematics.int2, Unity.Mathematics.int2) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=00021290991181E91181E9
+  METHOD Game.Rendering.Debug.RenderPrefabRenderer::RegisterForAnimation instance void(string, int, UnityEngine.Transform, BoneInfo) attrs=Private, HideBySig assembly=Game.dll rawSig=2004010E08122D12C000864C
+  METHOD Game.Debug.PathfindDebugSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Debug.ZoneAmbienceValueDebugSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Debug.ZoneDebugSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Debug.ZoneDebugSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Buildings.ZoneCheckSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Buildings.ZoneCheckSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Buildings.CityServiceEfficiencySystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Buildings.CityServiceEfficiencySystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD InitializeCityServiceJob::ProcessAddition SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=2002011182E1151183D10111C000925C
+  METHOD InitializeCityServiceJob::AddStorageTargets SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=200201151183D50108151183D10111C0007968
+  METHOD Game.Buildings.ServiceUpgradeReferencesSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Buildings.ServiceUpgradeReferencesSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Buildings.ServiceUpgradeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Buildings.ServiceUpgradeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Buildings.CityServiceWorkplaceInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Buildings.CityServiceWorkplaceInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ZoneAmbiences::AddAmbience instance void(Game.Simulation.GroupAmbienceType, float) attrs=Public, HideBySig assembly=Game.dll rawSig=20020111C00056800C
+  METHOD Game.Simulation.ZoneAmbiences::op_Addition static Game.Simulation.ZoneAmbiences(Game.Simulation.ZoneAmbiences, Game.Simulation.ZoneAmbiences) attrs=Public, Static, HideBySig, SpecialName assembly=Game.dll rawSig=000211C000568411C000568411C0005684
+  METHOD Game.Simulation.ZoneAmbienceSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ServiceCompanySystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ServiceCompanySystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.CityServiceBudgetSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.CityServiceBudgetSystem::AddArrayReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Simulation.CityServiceBudgetSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD CityServiceBudgetJob::GetOrCreateUpkeepData SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=20021011C0005FD4151183D10111C0005FD411C0009250
+  METHOD NetServiceBudgetJob::AddUpkeepCost instance void(Unity.Entities.Entity, int) attrs=Private, HideBySig assembly=Game.dll rawSig=2002011182E108
+  METHOD Game.Simulation.CityServiceUpkeepSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.CityServiceUpkeepSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.CityServiceStatisticsSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.CityServiceStatisticsSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ServiceFeeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ServiceFeeSystem::AddQueueWriter instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Simulation.ServiceFeeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ServiceCoverageSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ServiceCoverageSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.PathfindSetupSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.PathfindSetupSystem::AddQueueWriter instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Simulation.ServiceRequestSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ServiceRequestSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ZoneSpawnSystem::get_debugFastSpawn instance bool() attrs=Public, HideBySig, SpecialName assembly=Game.dll rawSig=200002
+  METHOD Game.Simulation.ZoneSpawnSystem::set_debugFastSpawn instance void(bool) attrs=Public, HideBySig, SpecialName assembly=Game.dll rawSig=20010102
+  METHOD Game.Simulation.ZoneSpawnSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Simulation.ZoneSpawnSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.AssetPipeline.IPrefabFactory::CreatePrefab instance !!0(string, string, int)<1> attrs=Public, Virtual, HideBySig, VtableLayoutMask, Abstract assembly=Game.dll rawSig=3001031E000E0E08
+  METHOD Game.Areas.ServiceDistrictSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Areas.ServiceDistrictSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.AchievementFilter::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EventAchievementComponent::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ObjectAchievementComponent::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AreaPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AreaPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AreaInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.AreaInitializeSystem::InitializeAreaPrefabs instance void() attrs=Private, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.AreaInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.AreasConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DistrictPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EnclosedArea::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ExtractorArea::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HangaroundArea::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LotInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.LotInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.LotPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MapTilePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NavigationArea::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PlaceholderArea::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PopulationVictoryConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.StorageArea::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TerrainArea::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AssetPackItem::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AudioGroupingMiscSettings::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AudioGroupingSettingsPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ToolUXSoundSettingsPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AdministrationBuilding::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AmusementRideBuilding::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AmusementRideBuilding::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AmusementRideGateLaneSliceSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.Attraction::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Battery::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingAnimationTargets::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingAnimationTargets::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingExtensionPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingModules::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingModules::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingPrefab::AddUpgrade instance void(Unity.Entities.EntityManager, Game.Prefabs.ServiceUpgrade) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011182E912C0007A48
+  METHOD Game.Prefabs.ConsumptionData::AddArchetypeComponents SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=200101151285E101118399
+  METHOD Game.Prefabs.PollutionData::AddArchetypeComponents SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=200101151285E101118399
+  METHOD Game.Prefabs.BuildingInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.BuildingInitializeSystem::InitializeLotSize instance void(Game.Prefabs.BuildingPrefab, Game.Prefabs.BuildingTerraformOverride, ref Game.Prefabs.ObjectGeometryData, ref Game.Prefabs.BuildingTerraformData, ref Game.Prefabs.BuildingData) attrs=Private, HideBySig assembly=Game.dll rawSig=20050112C00077DC12C00079541011C00083741011C00079341011C00077EC
+  METHOD Game.Prefabs.BuildingInitializeSystem::InitializeTerraformData static void(Game.Prefabs.BuildingTerraformOverride, ref Game.Prefabs.BuildingTerraformData, Colossal.Mathematics.Bounds2, Colossal.Mathematics.Bounds2) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=00040112C00079541011C00079341181C11181C1
+  METHOD Game.Prefabs.BuildingInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.BuildingProperties::AddArchetypeComponents SIG_ERROR BadImageFormatException attrs=Public, Static, HideBySig assembly=Game.dll rawSig=000201151285E10111839911C00078FC
+  METHOD Game.Prefabs.BuildingProperties::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingTerraformOverride::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CargoTransportStation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CityEffects::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CityServiceBuilding::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DeathcareFacility::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DisasterFacility::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DistanceTolerance::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EmergencyGenerator::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EmergencyShelter::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ExtractorFacility::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.FireStation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.FirewatchTower::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GarbageFacility::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GarbagePowered::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Gate::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GatePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GroundWaterPowered::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Hospital::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.InitialResources::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LeisureProvider::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LeisureProvider::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LocalEffects::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LocalEffectsPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MaintenanceDepot::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.OverlayDistrictRequirement::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Park::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Park::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ParkingFacility::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PlaceableZonedBuilding::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PlaceableZonedBuilding::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PlaceholderBuilding::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PlaceholderBuilding::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PoliceStation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Pollution::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PollutionModifier::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PollutionSensitivity::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PostFacility::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PowerPlant::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Prison::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ResearchFacility::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ResourceConsumer::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ResourceProducer::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.School::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceConsumption::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceCoverage::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceFeeCollector::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceOverlayDistricts::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceUpgrade::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceUpgrade::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SewageOutlet::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SignatureBuilding::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SolarPowered::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SpawnableBuilding::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SpawnableBuilding::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.StorageLimit::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TelecomFacility::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TrafficSpawner::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TransportDepot::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TransportStation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UpkeepModifier::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VisitLocation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WaterPowered::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WaterPumpingStation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WaterTower::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WelfareOffice::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WindPowered::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Workplace::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CharacterProperties::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CitizenPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HouseholdPetPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HouseholdPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NewMapSettingsPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ArchetypePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AttractivenessParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AudioSettingsPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingEfficiencyParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CitizenHappinessPrefab::CreateDefaultConsumptionHappinessCurve static UnityEngine.AnimationCurve() attrs=Private, Static, HideBySig assembly=Game.dll rawSig=0000128289
+  METHOD Game.Prefabs.CitizenHappinessPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CitizenParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CompanyNotificationParameterPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ComponentBase::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ComponentBase::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DemandPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EconomyPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EducationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ElectricityParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ExtractorParameterPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.FireConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GarbagePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HappinessFactorParameterPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HealthcarePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.InstanceCountSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.InstanceCountSystem::AddCountReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Prefabs.InstanceCountSystem::AddCountWriter instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Prefabs.InstanceCountSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.LandValuePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LeisureConfigPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LeisureParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LeisurePathfindParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LimitSettingPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MilestonePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.OutsideTradeParameterPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ParkingParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ParkNotificationParameterPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ParkPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PoliceConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PollutionPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PostServiceConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PrefabBase::AddOrGetComponent instance !!0()<1> attrs=Public, HideBySig assembly=Game.dll rawSig=3001001E00
+  METHOD Game.Prefabs.PrefabBase::AddOrGetComponent instance Game.Prefabs.ComponentBase(System.Type) attrs=Public, HideBySig assembly=Game.dll rawSig=200112C0007B3812820D
+  METHOD Game.Prefabs.PrefabBase::AddComponent instance !!0()<1> attrs=Public, HideBySig assembly=Game.dll rawSig=3001001E00
+  METHOD Game.Prefabs.PrefabBase::AddComponentFrom instance !!0(!!0)<1> attrs=Public, HideBySig assembly=Game.dll rawSig=3001011E001E00
+  METHOD Game.Prefabs.PrefabBase::AddComponentFrom instance Game.Prefabs.ComponentBase(Game.Prefabs.ComponentBase) attrs=Public, HideBySig assembly=Game.dll rawSig=200112C0007B3812C0007B38
+  METHOD Game.Prefabs.PrefabBase::AddComponent instance Game.Prefabs.ComponentBase(System.Type) attrs=Public, HideBySig assembly=Game.dll rawSig=200112C0007B3812820D
+  METHOD Game.Prefabs.PrefabBase::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PrefabBase::Create static !!0(string)<1> attrs=Public, Static, HideBySig assembly=Game.dll rawSig=1001011E000E
+  METHOD Game.Prefabs.PrefabBase::Create static Game.Prefabs.PrefabBase(System.Type, string) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=000212C0007C1012820D0E
+  METHOD Game.Prefabs.PrefabInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.PrefabInitializeSystem::InitializePrefab SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=2006011182E112C0007C10151290E10111C0007C5C151285E10112C0007C10151281790112C0007C10151281790112C0007B38
+  METHOD Game.Prefabs.PrefabInitializeSystem::LateInitializePrefab SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=2004011182E112C0007C10151281790112C0007C10151281790112C0007B38
+  METHOD Game.Prefabs.PrefabInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.PrefabSystem::add_onContentAvailabilityChanged instance void(System.Action) attrs=Public, HideBySig, SpecialName assembly=Game.dll rawSig=2001011282DD
+  METHOD Game.Prefabs.PrefabSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.PrefabSystem::AddPrefab instance bool(Game.Prefabs.PrefabBase, string, Game.Prefabs.PrefabBase, Game.Prefabs.ComponentBase) attrs=Public, HideBySig assembly=Game.dll rawSig=20040212C0007C100E12C0007C1012C0007B38
+  METHOD Game.Prefabs.PrefabSystem::AddOrUpdatePrefab instance void(Game.Prefabs.PrefabBase) attrs=Public, HideBySig assembly=Game.dll rawSig=20010112C0007C10
+  METHOD Game.Prefabs.PrefabSystem::GetOrCreateContentPrefab instance Game.Prefabs.ContentPrefab(string) attrs=Public, HideBySig assembly=Game.dll rawSig=200112C0007D680E
+  METHOD Game.Prefabs.PrefabSystem::AddUnlockRequirement instance void(Game.Prefabs.PrefabBase, Game.Prefabs.PrefabBase) attrs=Public, HideBySig assembly=Game.dll rawSig=20020112C0007C1012C0007C10
+  METHOD Game.Prefabs.PrefabSystem::AddUnlockRequirement instance void(Game.Prefabs.PrefabBase, Game.Prefabs.PrefabBase[]) attrs=Public, HideBySig assembly=Game.dll rawSig=20020112C0007C101D12C0007C10
+  METHOD Game.Prefabs.PrefabSystem::AddComponentData instance void(Game.Prefabs.PrefabBase, !!0)<1> attrs=Public, HideBySig assembly=Game.dll rawSig=3001020112C0007C101E00
+  METHOD Game.Prefabs.PrefabSystem::AddObsoleteID instance void(Unity.Entities.Entity, Game.Prefabs.PrefabID) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011182E111C0007C50
+  METHOD Game.Prefabs.RandomLocalization::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ReferenceCollector::TryAddVisited instance bool(object) attrs=Private, HideBySig assembly=Game.dll rawSig=2001021C
+  METHOD Game.Prefabs.ReplacePrefabSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ReplacePrefabSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ServiceFeeParameterPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SoilWaterPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TaxParameterPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TelecomPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TimeSettingsPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ToBeRemoved::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TripPriorityParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VisitorNotificationParameterPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WaterPipeParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WorkProviderParameterPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.XPParametersPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BrandPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CompanyInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.CompanyInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ExtractorCompany::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ProcessingCompany::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceCompany::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.StorageCompany::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VisitLocationPerCell::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ContentPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ContentPrerequisite::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AnimalPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Domesticated::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.FlyingAnimal::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HumanPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Pet::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Resident::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SwimmingAnimal::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Wildlife::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DevTreeNodePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DevTreePointsBonus::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CullingEffect::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EffectPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EffectInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.EffectInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.EffectSource::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WeatherAudioPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CalendarEvent::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Crime::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Destruction::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DisasterConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EventPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Fire::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HaveCoordinatedMeeting::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HealthEvent::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.JournalEventComponent::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SpectatorEvent::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TrafficAccident::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VehicleLaunch::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WaterLevelChangeComponent::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WeatherPhenomenon::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GlossaryCategoryPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GlossaryCategoryPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GlossarySectionPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GlossarySectionPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GlossaryTabPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GlossaryTabPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LeisureDistrictConfigPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LeisureDistrictPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LeisureProfile::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AggregateNetPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetArrow::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetLabel::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LaneDeterioration::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetLanePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetLanePrefab::CreateArchetype SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=20031183FD1182E9151281790112C0007B38151285E101118399
+  METHOD Game.Prefabs.PlaceholderLane::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetCompositionHelpers::AddCompositionLanes SIG_ERROR BadImageFormatException attrs=Public, Static, HideBySig assembly=Game.dll rawSig=100107011182E11011C00080181E00151181BD0111C0008120151183D10111C0008124151183B10111C000809C151183B50111C00080DC
+  METHOD Game.Prefabs.NetCompositionMeshRefSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NetCompositionMeshRefSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NetCompositionMeshSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NetCompositionMeshSystem::AddMeshEntityReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Prefabs.NetCompositionMeshSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NetCompositionSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NetCompositionSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NetInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NetInitializeSystem::AddSections SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=20040112C0007C101D12C00081FC151183D10111C00080E811C0008100
+  METHOD Game.Prefabs.NetInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.MatchPieceVertices::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetPiecePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PlaceableNetPiece::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetGeometryPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetObjectRestrictions::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetPollution::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ResourceConnection::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RoadsideSettings::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TrackPrefab::AddTrackType SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=200101151285E101118399
+  METHOD Game.Prefabs.NetSurfaceBlendPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetSurfaceConnectionPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetSurfaceCrossPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetSurfaceInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NetSurfaceInitializeSystem::AddSurfaceWidths SIG_ERROR BadImageFormatException attrs=Private, Static, HideBySig assembly=Game.dll rawSig=00030112C0008274151281D5021187951182E1151281D5021182E10C
+  METHOD Game.Prefabs.NetSurfaceInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NetSurfacePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TrafficConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AreaMarker::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingMarker::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.IconConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MarkerMarker::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NotificationIconPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NotificationIconPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NotificationIconPrefabSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.NotificationIconPrefabSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.SimulationWarning::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ToolError::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TransportStopMarker::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VehicleMarker::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ActivityLocation::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ActivityLocationPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ActivityPropPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AttachedObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BrandObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CollisionVolume::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CompanyObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CraneObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CreatureSpawner::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DestructibleObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ElectricityOutsideConnection::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.FloatingObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HoveringObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LaneDirectionObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MoveableBridge::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ObjectPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ObjectInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ObjectInitializeSystem::InitializePrefab instance void(Game.Prefabs.AssetStampPrefab, ref Game.Prefabs.AssetStampData, ref Game.Prefabs.PlaceableObjectData, ref Game.Prefabs.ObjectGeometryData) attrs=Private, HideBySig assembly=Game.dll rawSig=20040112C000831C1011C00084301011C00083781011C0008374
+  METHOD Game.Prefabs.ObjectInitializeSystem::InitializePrefab SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=20110112C000836811C00083781011C00083741011C00083E81011C00087081011C00084341011C0007D981011C0008698151183D10111C0008668151183D10111C000866C151183D10111C0008670020202020202
+  METHOD Game.Prefabs.ObjectInitializeSystem::InitializePrefab SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=20040112C000835411C00083781011C0008374151183D10111C0008668
+  METHOD Game.Prefabs.ObjectInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.OutsideConnection::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PillarObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PlaceableObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PlaceholderObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PlantObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.QuantityObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RenterObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ShorelineObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SpawnLocation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.StandingObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.StreetLightObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SubObjectDefaultProbability::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TrafficLightObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TrafficSignObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TreeObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UnderwaterObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UniqueObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UtilityObject::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VirtualRideEntryLocation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VirtualRideExitLocation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WaterPipeOutsideConnection::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WaterSource::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WeatherObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CarPathfind::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ConnectionPathfind::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PedestrianPathfind::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TrackPathfind::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TransportPathfind::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingModifiers::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingOptions::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CityModifiers::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CityOptions::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DefaultPolicies::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DistrictModifiers::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DistrictOptions::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ExclusivePolicy::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MinimumParkVisitors::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.OverlayDistrictPolicy::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ParkTier::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PolicyPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PolicySliderPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RouteModifiers::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RouteOptions::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AnimatedPrefabSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.AnimatedPrefabSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.AreaOutlineSettings::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ColorProperties::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GuideLineSettings::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MeshSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.MeshSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.MeshSettings::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RenderingSettingsPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ResidentColorFilter::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.SeasonColorFilter::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MailBox::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ParkingSpace::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RouteConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RoutePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RouteInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.RouteInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.TakeoffLocation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TransportLinePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TransportStop::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VerifiedPathPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WorkRoutePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WorkStop::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CrimeAccumulation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MailAccumulation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServicePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ResourceSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ResourceSystem::AddPrefabsReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Prefabs.ResourceSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.TaxableResource::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ParametricStatistic::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.StatisticsPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.StatisticsPrefab::CreateInstance static Unity.Entities.Entity(Unity.Entities.EntityManager, Unity.Entities.Entity, Game.Prefabs.ArchetypeData, int) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=00041182E11182E91182E111C0007C3C08
+  METHOD Game.Prefabs.ThemeObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BrushPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.FeedbackConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AreaInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingStateInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.BuildingStatusInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.EffectRangeInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HeatmapInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MarkerInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetGeometryInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.NetStatusInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ObjectStateInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ObjectStatusInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RouteInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceCoverageInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TransportStopInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VehicleInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ZoneSuitabilityInfomodePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.InfoviewPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.InfoviewInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.InfoviewInitializeSystem::InitializeInfoviews instance Unity.Jobs.JobHandle(Unity.Jobs.JobHandle, Unity.Entities.EntityQuery, Unity.Entities.EntityQuery) attrs=Private, HideBySig assembly=Game.dll rawSig=200311821D11821D118391118391
+  METHOD Game.Prefabs.InfoviewInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.TerraformingBrush::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TerraformingPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Chirp::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ChirpPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LifePathEvent::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RadioEvent::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.RandomLikeCount::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ServiceChirpPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.StatisticTriggerPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TriggerCondition::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TriggerLimit::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TriggerPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TriggerPrefabSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.TriggerPrefabSystem::AddReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Prefabs.TriggerPrefabSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.TriggerPrefabData::AddPrefab instance void(Unity.Entities.Entity, Game.Prefabs.TriggerData) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011182E111C0008A2C
+  METHOD Game.Prefabs.TutorialActivationEvent::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialAutoActivation::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialControlSchemeActivation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialHealthProblemActivation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialInfoviewActivation::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialObjectSelectionActivation::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialUIActivation::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialBalloonPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialCardPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialInfoPanelPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialPhasePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialAreaTriggerPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialObjectPlacementTriggerPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialObjectSelectionTriggerPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialPolicyAdjustmentTriggerPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialTriggerPrefabBase::AddBlinkTag instance void(string) attrs=Family, HideBySig assembly=Game.dll rawSig=2001010E
+  METHOD Game.Prefabs.TutorialTriggerPrefabBase::AddBlinkTagAtPosition instance void(string, int) attrs=Family, HideBySig assembly=Game.dll rawSig=2002010E08
+  METHOD Game.Prefabs.TutorialTriggerPrefabBase::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialUITriggerPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialZoningTriggerPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialAlternative::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialListPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialListPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TutorialsConfigurationPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ForceUnlockRequirement::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIAdditionalGroups::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIAssetCategoryPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIAvatarColors::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIConsoleToolbarGroupPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIGroupPrefab::AddElement instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIGroupPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.UIInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.UIObject::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIObjectOverrideGroup::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIStatisticsCategoryPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIStatisticsGroupPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UIToolbarGroupPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CitizenRequirementPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ForceUIGroupUnlock::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.LeisureTypeUnlockPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ManualUnlockable::LateInitialize SIG_ERROR BadImageFormatException attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2003011182E91182E1151281790112C0007C10
+  METHOD Game.Prefabs.ObjectBuiltRequirementPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ObjectBuiltRequirementSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ObjectBuiltRequirementSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.PrefabUnlockedRequirementPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PrefabUnlockedRequirementSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.PrefabUnlockedRequirementSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ProcessingRequirementPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ProcessingRequirementSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ProcessingRequirementSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.StrictObjectBuiltRequirementPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.StrictObjectBuiltRequirementSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.StrictObjectBuiltRequirementSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.TransportRequirementPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TransportRequirementSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.TransportRequirementSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.Unlockable::LateInitialize SIG_ERROR BadImageFormatException attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2003011182E91182E1151281790112C0007C10
+  METHOD Game.Prefabs.UnlockableBase::LateInitialize SIG_ERROR BadImageFormatException attrs=Public, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=2003011182E91182E1151281790112C0007C10
+  METHOD Game.Prefabs.UnlockableBase::DefaultLateInitialize SIG_ERROR BadImageFormatException attrs=Public, Static, HideBySig assembly=Game.dll rawSig=0003011182E91182E1151281790112C0007C10
+  METHOD Game.Prefabs.UnlockAllSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.UnlockFilter::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UnlockOnBuild::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.UnlockSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.UnlockSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZoneBuiltRequirementPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ZoneBuiltRequirementSystem::AddWriter instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Prefabs.ZoneBuiltRequirementSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZoneBuiltRequirementSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.Ambulance::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.CargoTransport::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DeliveryTruck::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.FireEngine::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GarbageTruck::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Hearse::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MaintenanceVehicle::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PersonalCar::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PoliceCar::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PostVan::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.PublicTransport::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Taxi::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.VehicleSideEffects::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WorkVehicle::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.DeliveryTruckSelectData::CreateVehicle SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=200D1182E11183B908101184A510151183B10111C0008E6010151183B10111C000837011C000925011C00092501008100811C0004DC01182E11183B409
+  METHOD Game.Prefabs.DeliveryTruckSelectData::CreateVehicle SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=200E1182E11183B908101184A510151183B10111C0008E6010151183B10111C000837011C0008D7C11C000925011C00092501008100811C0004DC01182E11183B409
+  METHOD Game.Prefabs.DeliveryTruckSelectData::CreateVehicle SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=200E1182E11183B908101184A510151183B10111C0008E6010151183B10111C00083701182E111C000925011C00092501008100811C0004DC01182E11183B409
+  METHOD Game.Prefabs.FireEngineSelectData::CreateVehicle instance Unity.Entities.Entity(Unity.Entities.EntityCommandBuffer, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, ref Unity.Mathematics.float2, Game.Net.RoadTypes, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20081182E1118321101184A511C0004DC01182E11182E11011810911B5F002
+  METHOD Game.Prefabs.FireEngineSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, ref Unity.Mathematics.float2, Game.Net.RoadTypes, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20091182E11183B908101184A511C0004DC01182E11182E11011810911B5F002
+  METHOD Game.Prefabs.GarbageTruckSelectData::CreateVehicle instance Unity.Entities.Entity(Unity.Entities.EntityCommandBuffer, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, ref Unity.Mathematics.int2, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20071182E1118321101184A511C0004DC01182E11182E1101181E902
+  METHOD Game.Prefabs.GarbageTruckSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, ref Unity.Mathematics.int2, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20081182E11183B908101184A511C0004DC01182E11182E1101181E902
+  METHOD Game.Prefabs.HealthcareVehicleSelectData::CreateVehicle instance Unity.Entities.Entity(Unity.Entities.EntityCommandBuffer, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, Game.Simulation.HealthcareRequestType, Game.Net.RoadTypes, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20081182E1118321101184A511C0004DC01182E11182E111C0006E4811B5F002
+  METHOD Game.Prefabs.HealthcareVehicleSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, Game.Simulation.HealthcareRequestType, Game.Net.RoadTypes, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20091182E11183B908101184A511C0004DC01182E11182E111C0006E4811B5F002
+  METHOD Game.Prefabs.MaintenanceVehicleSelectData::CreateVehicle instance Unity.Entities.Entity(Unity.Entities.EntityCommandBuffer, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, Game.Simulation.MaintenanceType, Game.Simulation.MaintenanceType, Game.Vehicles.SizeClass, Unity.Mathematics.float4, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=200A1182E1118321101184A511C0004DC01182E11182E111C0006E5411C0006E541183E411810502
+  METHOD Game.Prefabs.MaintenanceVehicleSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, Game.Simulation.MaintenanceType, Game.Simulation.MaintenanceType, Game.Vehicles.SizeClass, Unity.Mathematics.float4, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=200B1182E11183B908101184A511C0004DC01182E11182E111C0006E5411C0006E541183E411810502
+  METHOD Game.Prefabs.PersonalCarSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, int, int, bool, bool, bool, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, Game.Vehicles.PersonalCarFlags, bool, uint) attrs=Public, HideBySig assembly=Game.dll rawSig=200E1182E11183B908101184A5080802020211C0004DC01182E11182E11183C00209
+  METHOD Game.Prefabs.PersonalCarSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, int, int, bool, bool, bool, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, Game.Vehicles.PersonalCarFlags, bool, uint, ref Unity.Entities.Entity, ref Unity.Entities.Entity, ref Unity.Entities.Entity) attrs=Public, HideBySig assembly=Game.dll rawSig=20111182E11183B908101184A5080802020211C0004DC01182E11182E11183C00209101182E1101182E1101182E1
+  METHOD Game.Prefabs.PersonalCarSelectData::CreateVehicle instance Unity.Entities.Entity(Unity.Entities.EntityCommandBuffer, ref Unity.Mathematics.Random, int, int, bool, bool, bool, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, Game.Vehicles.PersonalCarFlags, bool, uint) attrs=Public, HideBySig assembly=Game.dll rawSig=200D1182E1118321101184A5080802020211C0004DC01182E11182E11183C00209
+  METHOD Game.Prefabs.PersonalCarSelectData::CreateTrailer instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, int, int, bool, Unity.Entities.Entity, Game.Objects.Transform, Game.Vehicles.PersonalCarFlags, bool, uint) attrs=Public, HideBySig assembly=Game.dll rawSig=200B1182E11183B908101184A50808021182E111C0004DC01183C00209
+  METHOD Game.Prefabs.PersonalCarSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, CarData, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, Game.Vehicles.PersonalCarFlags, bool, uint) attrs=Private, HideBySig assembly=Game.dll rawSig=200A1182E11183B908101184A511C0008D9C11C0004DC01182E11182E11183C00209
+  METHOD Game.Prefabs.PersonalCarSelectData::CreateVehicle instance Unity.Entities.Entity(Unity.Entities.EntityCommandBuffer, ref Unity.Mathematics.Random, CarData, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, Game.Vehicles.PersonalCarFlags, bool, uint) attrs=Private, HideBySig assembly=Game.dll rawSig=20091182E1118321101184A511C0008D9C11C0004DC01182E11182E11183C00209
+  METHOD Game.Prefabs.PoliceCarSelectData::CreateVehicle instance Unity.Entities.Entity(Unity.Entities.EntityCommandBuffer, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, ref Game.Prefabs.PolicePurpose, Game.Net.RoadTypes, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20081182E1118321101184A511C0004DC01182E11182E11011C000791011B5F002
+  METHOD Game.Prefabs.PoliceCarSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, ref Game.Prefabs.PolicePurpose, Game.Net.RoadTypes, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20091182E11183B908101184A511C0004DC01182E11182E11011C000791011B5F002
+  METHOD Game.Prefabs.PostVanSelectData::CreateVehicle instance Unity.Entities.Entity(Unity.Entities.EntityCommandBuffer, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20061182E1118321101184A511C0004DC01182E11182E102
+  METHOD Game.Prefabs.PostVanSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, Unity.Entities.Entity, bool) attrs=Public, HideBySig assembly=Game.dll rawSig=20071182E11183B908101184A511C0004DC01182E11182E102
+  METHOD Game.Prefabs.AircraftPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.AirplanePrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.HelicopterPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.MultipleUnitTrainFrontPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TrainEnginePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TrainPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.WatercraftPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.TransportVehicleSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, Game.Objects.Transform, Unity.Entities.Entity, !!0, Game.Prefabs.TransportType, Game.Vehicles.EnergyTypes, Game.Vehicles.SizeClass, Game.Prefabs.PublicTransportPurpose, Game.Economy.Resource, ref Unity.Mathematics.int2, ref Unity.Mathematics.int2, bool)<1> attrs=Public, HideBySig assembly=Game.dll rawSig=30010E1182E11183B908101184A511C0004DC01182E11E0011C00087881183EC1183E411C0008E5411C0009250101181E9101181E902
+  METHOD Game.Prefabs.TransportVehicleSelectData::CreateVehicle SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=30010F1182E11183B908101184A511C0004DC01182E11E0011C00087881183EC1183E411C0008E5411C0009250101181E9101181E90210151181BD01118320
+  METHOD Game.Prefabs.TransportVehicleSelectData::AddTransportComponents instance void(ParallelWriter, int, Game.Prefabs.PublicTransportPurpose, Unity.Entities.Entity) attrs=Private, HideBySig assembly=Game.dll rawSig=2004011183B90811C0008E541182E1
+  METHOD Game.Prefabs.VehicleCapacitySystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.VehicleCapacitySystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.VehicleInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.VehicleInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.WorkVehicleSelectData::CreateVehicle SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=200D1182E11183B908101184A5151183D10111936011B5F01183E411840411C000750C11C0009250100C11C0004DC01182E1118400
+  METHOD Game.Prefabs.WorkVehicleSelectData::CreateVehicle instance Unity.Entities.Entity(ParallelWriter, int, ref Unity.Mathematics.Random, VehicleData, Game.Vehicles.VehicleWorkType, ref float, Game.Objects.Transform, Unity.Entities.Entity, Game.Vehicles.WorkVehicleFlags) attrs=Private, HideBySig assembly=Game.dll rawSig=20091182E11183B908101184A511C0008EB4118404100C11C0004DC01182E1118400
+  METHOD Game.Prefabs.AmbienceEmitterPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GroupAmbience::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.GroupAmbience::InitializeBuilding instance void(Unity.Entities.EntityManager, Unity.Entities.Entity, Game.Prefabs.BuildingPrefab, byte) attrs=Public, Final, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=2004011182E91182E112C00077DC05
+  METHOD Game.Prefabs.ZoneBlockPrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ZonePollution::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ZonePollution::InitializeBuilding instance void(Unity.Entities.EntityManager, Unity.Entities.Entity, Game.Prefabs.BuildingPrefab, byte) attrs=Public, Final, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=2004011182E91182E112C00077DC05
+  METHOD Game.Prefabs.IZoneBuildingComponent::InitializeBuilding instance void(Unity.Entities.EntityManager, Unity.Entities.Entity, Game.Prefabs.BuildingPrefab, byte) attrs=Public, Virtual, HideBySig, VtableLayoutMask, Abstract assembly=Game.dll rawSig=2004011182E91182E112C00077DC05
+TYPE Game.Prefabs.ZonePrefab attrs=Public, BeforeFieldInit assembly=Game.dll
+  METHOD Game.Prefabs.ZonePrefab::GetPrefabComponents SIG_ERROR BadImageFormatException attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=200101151285E101118399
+  METHOD Game.Prefabs.ZonePrefab::GetBuildingPrefabComponents SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=200301151285E10111839912C00077DC05
+  METHOD Game.Prefabs.ZonePrefab::GetBuildingArchetypeComponents SIG_ERROR BadImageFormatException attrs=Public, HideBySig assembly=Game.dll rawSig=200301151285E10111839912C00077DC05
+  METHOD Game.Prefabs.ZonePrefab::InitializeBuilding instance void(Unity.Entities.EntityManager, Unity.Entities.Entity, Game.Prefabs.BuildingPrefab, byte) attrs=Public, HideBySig assembly=Game.dll rawSig=2004011182E91182E112C00077DC05
+  METHOD Game.Prefabs.ZonePrefab::get_modTags SIG_ERROR BadImageFormatException attrs=Public, Virtual, HideBySig, SpecialName assembly=Game.dll rawSig=200015128255010E
+  METHOD Game.Prefabs.ZonePrefab::.ctor instance void() attrs=Public, HideBySig, SpecialName, RTSpecialName assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZonePrefab::<>n__0 SIG_ERROR BadImageFormatException attrs=Private, HideBySig assembly=Game.dll rawSig=200015128255010E
+TYPE Game.Prefabs.ZonePrefabInitializeSystem attrs=Public, BeforeFieldInit assembly=Game.dll
+  METHOD Game.Prefabs.ZonePrefabInitializeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZonePrefabInitializeSystem::OnUpdate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZonePrefabInitializeSystem::__AssignQueries instance void(ref Unity.Entities.SystemState) attrs=Private, HideBySig assembly=Game.dll rawSig=2001011011839D
+  METHOD Game.Prefabs.ZonePrefabInitializeSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZonePrefabInitializeSystem::.ctor instance void() attrs=Public, HideBySig, SpecialName, RTSpecialName assembly=Game.dll rawSig=200001
+TYPE Game.Prefabs.ZoneSystem attrs=Public, BeforeFieldInit assembly=Game.dll
+  METHOD Game.Prefabs.ZoneSystem::get_userState instance Game.Settings.UserState() attrs=Private, HideBySig, SpecialName assembly=Game.dll rawSig=200012869C
+  METHOD Game.Prefabs.ZoneSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZoneSystem::OnDestroy instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZoneSystem::OnUpdate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZoneSystem::OnGameLoaded instance void(Colossal.Serialization.Entities.Context) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200101118235
+  METHOD Game.Prefabs.ZoneSystem::OnGamePreload instance void(Colossal.Serialization.Entities.Purpose, Game.GameMode) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200201118231118134
+  METHOD Game.Prefabs.ZoneSystem::InitializeZonePrefabs instance void() attrs=Private, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZoneSystem::GetNextIndex instance int() attrs=Private, HideBySig assembly=Game.dll rawSig=200008
+  METHOD Game.Prefabs.ZoneSystem::UpdateZoneColors instance void() attrs=Private, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZoneSystem::SetZoneAlpha instance void(string, float, float) attrs=Public, HideBySig assembly=Game.dll rawSig=2003010E0C0C
+  METHOD Game.Prefabs.ZoneSystem::GetZoneAlpha instance void(Game.Prefabs.ZonePrefab, ref float, ref float) attrs=Public, HideBySig assembly=Game.dll rawSig=20030112C0008ED0100C100C
+  METHOD Game.Prefabs.ZoneSystem::GetZoneCategory static string(Game.Prefabs.ZonePrefab) attrs=Public, Static, HideBySig assembly=Game.dll rawSig=00010E12C0008ED0
+  METHOD Game.Prefabs.ZoneSystem::UpdateZoneColors instance void(Game.Prefabs.ZonePrefab, Game.Prefabs.ZoneData) attrs=Private, HideBySig assembly=Game.dll rawSig=20020112C0008ED011C0008ED8
+  METHOD Game.Prefabs.ZoneSystem::GetZoneColors instance void(UnityEngine.Color, ref UnityEngine.Color, ref UnityEngine.Color, ref UnityEngine.Color) attrs=Private, HideBySig assembly=Game.dll rawSig=2004011180C5101180C5101180C5101180C5
+  METHOD Game.Prefabs.ZoneSystem::GetPrefabs instance Game.Prefabs.ZonePrefabs() attrs=Public, HideBySig assembly=Game.dll rawSig=200011C0008F04
+  METHOD Game.Prefabs.ZoneSystem::AddPrefabsReader instance void(Unity.Jobs.JobHandle) attrs=Public, HideBySig assembly=Game.dll rawSig=20010111821D
+  METHOD Game.Prefabs.ZoneSystem::GetPrefab instance Unity.Entities.Entity(Game.Zones.ZoneType) attrs=Public, HideBySig assembly=Game.dll rawSig=20011182E11181DC
+  METHOD Game.Prefabs.ZoneSystem::__AssignQueries instance void(ref Unity.Entities.SystemState) attrs=Private, HideBySig assembly=Game.dll rawSig=2001011011839D
+  METHOD Game.Prefabs.ZoneSystem::OnCreateForCompiler instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.ZoneSystem::.ctor instance void() attrs=Public, HideBySig, SpecialName, RTSpecialName assembly=Game.dll rawSig=200001
+TYPE Game.Prefabs.ZonePrefabs attrs=Public, SequentialLayout, Sealed, BeforeFieldInit assembly=Game.dll
+  METHOD Game.Prefabs.ZonePrefabs::.ctor SIG_ERROR BadImageFormatException attrs=Public, HideBySig, SpecialName, RTSpecialName assembly=Game.dll rawSig=200101151183D5011182E1
+  METHOD Game.Prefabs.ZonePrefabs::get_Item instance Unity.Entities.Entity(Game.Zones.ZoneType) attrs=Public, HideBySig, SpecialName assembly=Game.dll rawSig=20011182E11181DC
+  METHOD Game.Prefabs.ZonePreferencePrefab::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ZoneProperties::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ZoneProperties::InitializeBuilding instance void(Unity.Entities.EntityManager, Unity.Entities.Entity, Game.Prefabs.BuildingPrefab, byte) attrs=Public, Final, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=2004011182E91182E112C00077DC05
+  METHOD Game.Prefabs.ZoneServiceConsumption::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.ZoneServiceConsumption::InitializeBuilding instance void(Unity.Entities.EntityManager, Unity.Entities.Entity, Game.Prefabs.BuildingPrefab, byte) attrs=Public, Final, Virtual, HideBySig, VtableLayoutMask assembly=Game.dll rawSig=2004011182E91182E112C00077DC05
+  METHOD Game.Prefabs.AssetCollection::AddPrefabsTo instance void(Game.Prefabs.PrefabSystem) attrs=Public, HideBySig assembly=Game.dll rawSig=20010112C0007C64
+  METHOD Game.Prefabs.Modes.ModeSetting::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Modes.ModeSettingParameters::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Modes.GameModeSystem::OnCreate instance void() attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=200001
+  METHOD Game.Prefabs.Terrain.TerrainRenderSettingsPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Effects.AudioRandomize::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Effects.AudioSpot::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Effects.CitizenSelectedSound::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Effects.EffectColor::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Effects.LightEffect::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Effects.RandomTransform::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Effects.SelectedSound::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Effects.SFX::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Effects.VehicleSFX::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Climate.ClimatePrefab::CreateSeasonTemperatureCurves instance SeasonTempCurves() attrs=Public, HideBySig assembly=Game.dll rawSig=200011C00091EC
+  METHOD Game.Prefabs.Climate.ClimatePrefab::CreateSeasonPrecipCurves instance SeasonPrecipCurves() attrs=Public, HideBySig assembly=Game.dll rawSig=200011C00091F0
+  METHOD Game.Prefabs.Climate.ClimatePrefab::CreateSeasonAuroraCurves instance SeasonAuroraCurves() attrs=Public, HideBySig assembly=Game.dll rawSig=200011C00091F4
+  METHOD Game.Prefabs.Climate.SimplexNoise_0000A010$BurstDirectCall::Initialize static void() attrs=Public, Static, HideBySig assembly=Game.dll rawSig=000001
+  METHOD Game.Prefabs.Climate.PerlinNoise_0000A011$BurstDirectCall::Initialize static void() attrs=Public, Static, HideBySig assembly=Game.dll rawSig=000001
+  METHOD Game.Prefabs.Climate.AtmosphereProperties::OnBindVolumeProperties instance void(UnityEngine.Rendering.Volume) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.ColorAdjustmentsProperties::OnBindVolumeProperties instance void(UnityEngine.Rendering.Volume) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.DistanceCloudsProperties::OnBindVolumeProperties instance void(UnityEngine.Rendering.Volume) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.FogProperties::OnBindVolumeProperties instance void(UnityEngine.Rendering.Volume) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.OverrideablePropertiesComponent::OnBindVolumeProperties instance void(UnityEngine.Rendering.Volume) attrs=Family, Virtual, HideBySig, VtableLayoutMask, Abstract assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.OverrideablePropertiesComponent::Bind instance void(UnityEngine.Rendering.Volume) attrs=Public, HideBySig assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.ShadowsMidtonesHighlightsProperties::OnBindVolumeProperties instance void(UnityEngine.Rendering.Volume) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.VignetteProperties::OnBindVolumeProperties instance void(UnityEngine.Rendering.Volume) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.VolumetricCloudsProperties::OnBindVolumeProperties instance void(UnityEngine.Rendering.Volume) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.WhiteBalanceProperties::OnBindVolumeProperties instance void(UnityEngine.Rendering.Volume) attrs=Family, Virtual, HideBySig assembly=Game.dll rawSig=2001011285A5
+  METHOD Game.Prefabs.Climate.SeasonFilter::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Climate.SeasonPrefab::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Climate.WeatherOverride::LateInitialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+  METHOD Game.Prefabs.Climate.WeatherPlaceholder::Initialize instance void(Unity.Entities.EntityManager, Unity.Entities.Entity) attrs=Public, Virtual, HideBySig assembly=Game.dll rawSig=2002011182E91182E1
+TOTAL_TYPE_HITS=1876
+TOTAL_METHOD_HITS=859
+AUDIT_BEGIN needle presence (type or method name, case-insensitive substring)
+FOUND Airport path:P2-API-EVIDENCE-v4-methods.txt:109 | TYPE
+FOUND Airport path:P2-API-EVIDENCE-v4-methods.txt:110 | METHOD
+FOUND Airport path:P2-API-EVIDENCE-v4-methods.txt:111 | METHOD
+NOT_FOUND AirportSystem
+NOT_FOUND AirportBuilding
+NOT_FOUND Airbase
+NOT_FOUND RegisterZone
+NOT_FOUND ZoneRegistration
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:878 | TYPE
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:879 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:880 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:881 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:882 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:883 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:884 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:885 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:886 | TYPE
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:887 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:888 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:889 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:890 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:891 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:899 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:913 | TYPE
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:914 | METHOD
+FOUND ZonePrefab path:P2-API-EVIDENCE-v4-methods.txt:915 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:892 | TYPE
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:893 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:894 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:895 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:896 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:897 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:898 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:899 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:900 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:901 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:902 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:903 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:904 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:905 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:906 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:907 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:908 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:909 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:910 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:911 | METHOD
+FOUND ZoneSystem path:P2-API-EVIDENCE-v4-methods.txt:912 | METHOD
+NOT_FOUND EntityPrefab
+NOT_FOUND IPrefabInitializer
+NOT_FOUND ServiceBinding
+FOUND AddPrefab path:P2-API-EVIDENCE-v4-methods.txt:148 | METHOD
+FOUND AddPrefab path:P2-API-EVIDENCE-v4-methods.txt:492 | METHOD
+FOUND AddPrefab path:P2-API-EVIDENCE-v4-methods.txt:704 | METHOD
+FOUND AddPrefab path:P2-API-EVIDENCE-v4-methods.txt:748 | METHOD
+FOUND AddPrefab path:P2-API-EVIDENCE-v4-methods.txt:908 | METHOD
+FOUND AddPrefab path:P2-API-EVIDENCE-v4-methods.txt:921 | METHOD
+NOT_FOUND NetworkSystem
+NOT_FOUND PathfindSystem
+NOT_FOUND TransportNetwork
+NOT_FOUND Skylane
+NOT_FOUND Flight
+NOT_FOUND Sortie
+AUDIT_END
+LINE_COUNT=1007
+EVIDENCE_FILE_SHA256=db26d2ee4df6b266b592c5c3dd9e5dbb50e793b9e8e96aabc70aa647fc7da57d
